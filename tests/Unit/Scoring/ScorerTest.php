@@ -2,6 +2,7 @@
 
 use App\Scoring\Scorer;
 use App\Scoring\Signals\BrandMismatch;
+use App\Scoring\Signals\LookalikeLetters;
 use App\Scoring\Signals\NewDomain;
 use App\Scoring\Signals\PressureWithDemand;
 use App\Scoring\Signals\SloppySender;
@@ -15,6 +16,7 @@ function scorer(array $registeredAt = []): Scorer
     return new Scorer([
         new PressureWithDemand,
         new BrandMismatch,
+        new LookalikeLetters,
         new UnrelatedLinks,
         new SloppySender,
         new NewDomain(new FixedDomainAge($registeredAt)),
@@ -120,4 +122,64 @@ it('still scores a mail whose sender could not be read', function () {
 
     expect($result->verdict)->toBe(Verdict::Caution)
         ->and($result->signalKeys())->toBe(['pressure_with_demand']);
+});
+
+it('is not fooled by an unsubscribe link when a button borrows a known name', function () {
+    $result = scorer()->score(suspect([
+        'subject' => 'Der er ny post til dig',
+        'from_name' => 'Din Postkasse',
+        'from_email' => 'besked@jobportalen.example',
+        'links' => [
+            ['text' => 'Log ind med MitID', 'host' => 'ny-besked.example'],
+            ['text' => 'Afmeld', 'host' => 'ny-besked.example'],
+        ],
+        'text' => 'Du har modtaget en ny meddelelse fra det offentlige. Åbn den for at se, hvad den indeholder. Afmeld',
+    ]));
+
+    expect($result->verdict)->toBe(Verdict::Fraud)
+        ->and($result->reasons['brand_mismatch'])->toBe('En knap i mailen bruger navnet MitID, men fører ikke til MitID.');
+});
+
+it('does not accuse a button that names a brand and leads to the brand, the sender or a mail platform', function (string $host) {
+    $result = scorer()->score(suspect([
+        'from_name' => 'Tøjbutikken',
+        'from_email' => 'nyheder@toejbutikken.example',
+        'links' => [['text' => 'Betal med MobilePay', 'host' => $host]],
+        'text' => 'Nu kan du også betale med MobilePay i butikken.',
+    ]));
+
+    expect($result->signalKeys())->not->toContain('brand_mismatch');
+})->with(['www.mobilepay.dk', 'toejbutikken.example', 'click.list-manage.com']);
+
+it('counts letters swapped for lookalikes from another alphabet as a strong sign', function () {
+    $result = scorer()->score(suspect([
+        // "ChatGPT" with a Cyrillic С, Р and Т.
+        'from_name' => "\u{0421}hatG\u{0420}\u{0422} | Tjeneste",
+        'from_email' => 'tjeneste@hotmail.com',
+        'links' => [['text' => 'Opdater oplysninger', 'host' => 'et-eller-andet.example']],
+        'text' => 'Kontroller venligst de oplysninger, der er registreret på din konto.',
+    ]));
+
+    expect($result->verdict)->toBe(Verdict::Fraud)
+        ->and($result->signalKeys())->toBe(['lookalike_letters', 'unrelated_links', 'sloppy_sender']);
+});
+
+it('leaves Danish letters, a word in another alphabet and short units alone', function () {
+    $result = scorer()->score(suspect([
+        'subject' => 'Hilsen fra Привет',
+        'text' => 'Kære Søren Ærø. Modstanden er på 10kΩ. Спасибо og på gensyn i Århus.',
+    ]));
+
+    expect($result->signalKeys())->not->toContain('lookalike_letters');
+});
+
+it('reads services put on hold over a full account as pressure', function () {
+    $result = scorer()->score(suspect([
+        'subject' => 'Om grænsen for din datamængde',
+        'from_name' => 'Lagerteamet',
+        'from_email' => 'besked@sky-lager.example',
+        'text' => 'Dit lager er fyldt. Som følge heraf er visse tjenester i øjeblikket sat på pause.',
+    ]));
+
+    expect($result->signalKeys())->toBe(['pressure_with_demand']);
 });

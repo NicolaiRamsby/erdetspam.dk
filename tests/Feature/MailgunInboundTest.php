@@ -72,6 +72,7 @@ it('says what to do before it says which mail and why', function () {
             'reasons' => $reply->reasons,
             'aboutSubject' => $reply->aboutSubject,
             'aboutSender' => $reply->aboutSender,
+            'sourceNote' => $reply->sourceNote,
         ])->render();
 
         foreach ([$reply->render(), $text] as $body) {

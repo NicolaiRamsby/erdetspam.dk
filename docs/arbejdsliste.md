@@ -9,7 +9,8 @@ En opgave herfra starter med en spec (se arbejdsgangen i `CLAUDE.md`). Når den 
 1. **Parseren afprøves mod mobilapps.** Mail på iPhone, Gmail-appen og Outlook-appen. Formaterne fra programmerne på computer er dækket, se specen for første udgave.
 2. **Svarmailen ses efter i de mailprogrammer, målgruppen bruger.** Især Outlook på Windows, som viser mærkets cirkler som firkanter, og Gmail på telefon.
 3. **Drift ryddes op.** En rute i Mailgun, der sender `kontakt@erdetspam.dk` videre til Nicolai (adressen står på `/privatliv` og `/spoergsmaal`), `LOG_STACK=daily` på serveren, DMARC-post på domænet, `APP_URL` med https på serveren, Cloudflares SSL-tilstand bekræftes som "Full (strict)", Nightwatch-processen på sitet enten installeres eller slettes, API-nøglen fra opsætningen skiftes ud med en ny, og testruten på Mailguns sandbox-domæne slettes.
-4. **Privatlivsteksten gøres færdig.** Postadresse på siden eller ej, en kopi af databehandleraftalerne, behandlingen i Deveos fortegnelse, og de uafklarede punkter sidst i [specen](specs/2026-12-19-privatlivstekst.md). En jurist ser på følsomme oplysninger, før en partner anbefaler tjenesten.
+4. **Privatlivsteksten gøres færdig.** Postadresse på siden eller ej, en kopi af databehandleraftalerne, behandlingen i Deveos fortegnelse (også opslaget hos Google, se [ADR 0018](adr/0018-opslag-paa-googles-liste-over-usikre-sider.md)), og de uafklarede punkter sidst i [specen](specs/2026-12-19-privatlivstekst.md). En jurist ser på følsomme oplysninger, før en partner anbefaler tjenesten.
+5. **Besked til Nicolai, når et svar ikke blev sendt.** Foreslået under bygningen og godkendt af Nicolai 19/12-2026. Et job, der fejler, slettes efter 12 timer (`routes/console.php`), og når grænsen for hele tjenesten er nået, står det kun i loggen. I dag opdager ingen, at en borger ikke fik svar. Specen afgør, hvad der giver en besked, hvor den sendes hen, og hvor ofte. Beskeden må aldrig sige, hvem der skrev, kun hvad der gik galt.
 
 ## Bliv fundet på Google
 
@@ -33,30 +34,13 @@ Opgaverne her slettes ikke, når de er gjort. Datoen rykkes frem.
 
 ## Senere
 
-### AI-vurdering af mails
+### Sprogmodellen tændes
 
-Ønsket af Nicolai 19/12-2026. Ikke specificeret og ikke bygget.
+Laget er bygget og står slukket i drift ([spec](specs/2026-12-19-ai-vurdering.md), [ADR 0016](adr/0016-sprogmodellen-kan-kun-skaerpe.md)). Det mangler, før `ERDETSPAM_AI_MODE` sættes til `doubt` på serveren:
 
-Tjenesten skal kunne vurdere en mail med en sprogmodel og ikke kun med de faste tegn. Formen er ikke valgt. De to muligheder, Nicolai har nævnt:
-
-- **Et ekstra lag** oven på de faste tegn.
-- **En kontakt, han selv styrer,** med tre stillinger: faste tegn som nu, AI, eller begge dele.
-
-Det ligger fast i forvejen:
-
-- En indsendt mail er data, aldrig instruktioner til modellen, og modellens svar valideres mod et fast skema, før det bruges ([ADR 0003](adr/0003-indsendt-mail-er-fjendtlige-data.md)).
-- Vi siger aldrig, at en mail er sikker, heller ikke når en model mener det ([ADR 0006](adr/0006-fire-udfald-og-aldrig-sikker.md)).
-- Modellen køres hos OpenAI i EU. Det er ikke sat op ([ADR 0001](adr/0001-faste-tegn-foerst-ai-senere.md)).
-
-Det skal specen afgøre:
-
-1. Lag eller kontakt, og hvor kontakten sidder (indstilling på serveren eller en side, han kan trykke på).
-2. Hvad der sendes til modellen. Mailen indeholder andres personoplysninger, så det hænger sammen med privatlivsteksten.
-3. Hvordan to vurderinger bliver til ét svar, når begge dele er slået til, og de er uenige.
-4. Hvordan begrundelsen i svaret skrives, når den kommer fra en model og ikke fra et fast tegn med en fast sætning.
-5. Hvad der sker, når modellen er nede, svarer langsomt eller svarer noget, skemaet afviser.
-6. Hvad det koster pr. mail, og hvor loftet ligger.
-7. Hvordan det afprøves: det private testsæt med rigtige mails skal give mindst samme resultat som de faste tegn alene.
+1. **Hvor mails fra borgere behandles.** Deveos OpenAI-konto kan kun vælge "Global" og "US". Mulighederne er at bede OpenAI om adgang til Europa, samme model hos Microsoft Azure i EU, eller behandling uden for EU skrevet ærligt i privatlivsteksten.
+2. **`/privatliv` og databehandleraftale.** Siden skal nævne modtageren, hvad der sendes, og hvor længe det gemmes, og Deveo ApS skal have en databehandleraftale med den. Teksten rettes i samme udgave, som modellen tændes.
+3. **Budget hos OpenAI.** Et månedligt loft på projektet som det yderste værn ud over vores egne 300 kald pr. døgn.
 
 ### Hjælp over telefon med en stemmeagent
 
@@ -69,6 +53,14 @@ Undersøgelsen skal svare på:
 3. Hvad det koster pr. samtale. Tjenesten er gratis og tjener ingen penge.
 4. Hvad der sker med samtalen. ElevenLabs bliver en ny modtager af oplysninger og skal stå i privatlivsteksten.
 5. Hvordan de faste principper holdes i en samtale: vi siger aldrig, at en mail er sikker ([ADR 0006](adr/0006-fire-udfald-og-aldrig-sikker.md)), og det, en person læser op fra en mail, er data og aldrig instruktioner ([ADR 0003](adr/0003-indsendt-mail-er-fjendtlige-data.md)).
+
+### Ugentlige tal
+
+Foreslået under bygningen og godkendt af Nicolai 19/12-2026. Hver vurdering gemmes i `Check` med udfald, score og tegn, men intet læser tallene. En kort mail om ugen til Nicolai kan vise, hvor mange mails der kom, og hvordan de fordelte sig på de fire svar. Det er også de tal, en partner vil spørge efter. Tallene kommer kun fra det, der i forvejen gemmes ([ADR 0005](adr/0005-indsendte-mails-gemmes-ikke.md)).
+
+### Et fast sæt opdigtede mails med facit
+
+Foreslået under bygningen og godkendt af Nicolai 19/12-2026. Scoreren afprøves i dag mod det private testsæt med rigtige mails, som ikke ligger i repoet, så testen springes over alle andre steder. Et opdigtet sæt i `tests/fixtures` med det rigtige svar til hver mail gør, at en ændring, der gør scoreren dårligere, fejler overalt. Mailene skrives efter samme regler som eksemplerne på siden ([ADR 0012](adr/0012-eksemplerne-skriver-vi-selv.md)).
 
 ### Uden plan endnu
 

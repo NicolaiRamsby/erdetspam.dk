@@ -6,6 +6,7 @@ namespace App\Jobs;
 
 use App\Inbound\InboundMail;
 use App\Models\Check;
+use App\Reply\Assessment;
 use App\Reply\Assessor;
 use Illuminate\Contracts\Queue\ShouldBeEncrypted;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -27,6 +28,10 @@ final class ProcessInboundMail implements ShouldBeEncrypted, ShouldQueue
 
     public int $backoff = 60;
 
+    // Two tries against the language model can take 40 seconds on top of the rest. Stays under
+    // the queue's retry_after (90), so a slow job is never handed to a second worker.
+    public int $timeout = 80;
+
     public function __construct(private readonly InboundMail $mail) {}
 
     public function handle(Assessor $assessor): void
@@ -45,18 +50,21 @@ final class ProcessInboundMail implements ShouldBeEncrypted, ShouldQueue
         }
 
         Mail::to($this->mail->fromEmail)->send($assessment->reply);
-        $this->record($assessment->outcome, $assessment->score(), $assessment->signalKeys());
+        $this->record($assessment);
     }
 
-    /**
-     * Anonymous statistics only: no content and no addresses.
-     *
-     * @param  list<string>  $signals
-     */
-    private function record(string $outcome, int $score, array $signals): void
+    /** Anonymous statistics only: no content and no addresses. */
+    private function record(Assessment $assessment): void
     {
         try {
-            Check::create(['outcome' => $outcome, 'score' => $score, 'signals' => $signals]);
+            Check::create([
+                'outcome' => $assessment->outcome,
+                'score' => $assessment->score(),
+                'signals' => $assessment->signalKeys(),
+                'ai_asked' => $assessment->aiAsked(),
+                'ai_outcome' => $assessment->aiOutcome(),
+                'ai_signals' => $assessment->aiSignalKeys(),
+            ]);
         } catch (Throwable $exception) {
             // The citizen already has their answer; failing here would send it again on retry.
             report($exception);

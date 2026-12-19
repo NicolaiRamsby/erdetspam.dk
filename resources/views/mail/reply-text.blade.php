@@ -28,6 +28,10 @@ Derfor vurderer vi sådan:
 @foreach ($reasons as $reason)
 {!! count($reasons) > 1 ? '- ' : '' !!}{!! $reason !!}
 @endforeach
+@if ($sourceNote)
+
+{!! $sourceNote !!}
+@endif
 @endif
 
 {!! $advice->footnote() !!}

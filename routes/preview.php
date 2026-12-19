@@ -3,6 +3,8 @@
 use App\Mail\ReplyMail;
 use App\Reply\Advice;
 use App\Reply\Assessor;
+use App\Scoring\Signals\ListedSite;
+use App\Scoring\UnsafeSites\LookupTrace;
 use App\Scoring\Verdict;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -11,7 +13,8 @@ use Illuminate\Support\MessageBag;
 use Illuminate\Support\ViewErrorBag;
 
 // Local only: shows each reply mail in the browser with made-up content, for working on wording and design.
-Route::get('/preview/mail/{outcome}', function (string $outcome) {
+// Add ?listed=1 to see the answer when a linked site is on the list of unsafe sites.
+Route::get('/preview/mail/{outcome}', function (Request $request, string $outcome) {
     if ($outcome === 'unreadable') {
         return new ReplyMail(Advice::unreadable((string) config('erdetspam.inbox_address')), null);
     }
@@ -33,20 +36,23 @@ Route::get('/preview/mail/{outcome}', function (string $outcome) {
         default => [],
     };
 
+    $listed = $verdict === Verdict::Fraud && $request->boolean('listed');
+
     return new ReplyMail(
         Advice::forVerdict($verdict),
         null,
-        $reasons,
+        $listed ? [ListedSite::SENTENCE, ...$reasons] : $reasons,
         'Din pakke venter på dig',
         'PostNord (levering@pakke-besked.example)',
+        $listed ? ListedSite::SOURCE_NOTE : null,
     );
 })->name('preview.mail');
 
 // Local only: paste a forwarded mail and see what we find in it and the answer we would send.
 // Nothing is stored and no mail is sent.
-Route::view('/preview/test', 'preview.test', ['input' => null, 'assessment' => null])->name('preview.test');
+Route::view('/preview/test', 'preview.test', ['input' => null, 'assessment' => null, 'lookups' => []])->name('preview.test');
 
-Route::post('/preview/test', function (Request $request, Assessor $assessor) {
+Route::post('/preview/test', function (Request $request, Assessor $assessor, LookupTrace $trace) {
     $input = $request->validate([
         'subject' => ['nullable', 'string', 'max:500'],
         'plain' => ['required', 'string', 'max:200000'],
@@ -56,6 +62,7 @@ Route::post('/preview/test', function (Request $request, Assessor $assessor) {
     return view('preview.test', [
         'input' => $input,
         'assessment' => $assessor->assess($input['subject'] ?? '', $input['plain'], $input['html'] ?? null),
+        'lookups' => $trace->answers(),
     ]);
 });
 

@@ -28,6 +28,40 @@
                     Ingen
                 @endforelse
             </dd>
+            <dt class="font-bold">Listen over usikre sider</dt>
+            <dd>
+                @if (! config('erdetspam.unsafe_sites.enabled'))
+                    Slukket
+                @elseif ($lookups === [])
+                    Ikke spurgt: mailen har ingen links, vi slår op
+                @else
+                    @foreach ($lookups as $host => $answer)
+                        <p class="break-all">
+                            <code class="font-bold">{{ $host }}</code><br>
+                            {{ match ($answer) {
+                                \App\Scoring\UnsafeSites\LookupTrace::LISTED => 'Står på listen',
+                                \App\Scoring\UnsafeSites\LookupTrace::NOT_LISTED => 'Står ikke på listen',
+                                \App\Scoring\UnsafeSites\LookupTrace::OVER_LIMIT => 'Ikke spurgt: dagens loft er nået',
+                                default => 'Intet svar (se loggen)',
+                            } }}
+                        </p>
+                    @endforeach
+                @endif
+            </dd>
+            <dt class="font-bold">Sprogmodellen</dt>
+            <dd>
+                @if (! $assessment->aiAsked())
+                    Ikke spurgt
+                @elseif ($assessment->aiOutcome() === null)
+                    Spurgt, men gav intet brugbart svar (se loggen)
+                @else
+                    <x-ui.badge :tone="$assessment->aiOutcome()" />
+                    @php($opinion = $assessment->consultation->opinion)
+                    @foreach ($opinion->reasons as $reason)
+                        <p class="mt-3"><code class="font-bold">{{ $reason->value }}{{ isset($opinion->details[$reason->value]) ? ': '.$opinion->details[$reason->value] : '' }}</code><br>{{ $opinion->sentenceFor($reason) }}</p>
+                    @endforeach
+                @endif
+            </dd>
         </dl>
     </x-ui.card>
 

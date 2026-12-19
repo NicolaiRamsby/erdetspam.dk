@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace App\Scoring\Signals;
 
+use App\Scoring\Domain;
 use App\Scoring\SuspectMail;
 
 /**
- * The display name claims a well-known brand, but the address belongs to someone else.
+ * The display name claims a well-known brand, but the address belongs to someone else,
+ * or a button borrows the brand's name and leads somewhere else.
  * The domain lists are not yet verified brand by brand: a missing genuine domain
  * would accuse a real mail, so verify before adding or trusting an entry.
  */
@@ -30,6 +32,12 @@ final class BrandMismatch implements Signal
         'Apple' => ['pattern' => '/\bapple\b/u', 'domains' => ['apple.com']],
     ];
 
+    /** @return list<string> */
+    public static function names(): array
+    {
+        return array_keys(self::BRANDS);
+    }
+
     public function key(): string
     {
         return 'brand_mismatch';
@@ -45,13 +53,25 @@ final class BrandMismatch implements Signal
         $name = mb_strtolower($mail->fromName);
         $sender = $mail->senderDomain();
 
-        if ($sender === '') {
-            return null;
+        foreach (self::BRANDS as $brand => $rule) {
+            if ($sender !== '' && preg_match($rule['pattern'], $name) === 1 && ! in_array($sender, $rule['domains'], true)) {
+                return "Afsenderen kalder sig {$brand}, men adressen tilhører ikke {$brand}.";
+            }
         }
 
-        foreach (self::BRANDS as $brand => $rule) {
-            if (preg_match($rule['pattern'], $name) === 1 && ! in_array($sender, $rule['domains'], true)) {
-                return "Afsenderen kalder sig {$brand}, men adressen tilhører ikke {$brand}.";
+        $elsewhere = $mail->unrelatedLinkDomains();
+
+        foreach ($mail->links as $link) {
+            $host = Domain::registrable($link['host']);
+
+            if (! in_array($host, $elsewhere, true)) {
+                continue;
+            }
+
+            foreach (self::BRANDS as $brand => $rule) {
+                if (preg_match($rule['pattern'], mb_strtolower($link['text'])) === 1 && ! in_array($host, $rule['domains'], true)) {
+                    return "En knap i mailen bruger navnet {$brand}, men fører ikke til {$brand}.";
+                }
             }
         }
 

@@ -43,4 +43,38 @@ return [
         'jubii.dk', 'ofir.dk', 'sol.dk',
     ],
 
+    // A language model as a second opinion on top of the fixed signs. It can only make an
+    // answer stricter. "off" asks nobody, "doubt" asks about mails the fixed signs have not
+    // called fraud, "always" asks about every mail.
+    'ai' => [
+        'mode' => env('ERDETSPAM_AI_MODE', 'off'),
+
+        // Calls to the model per day. Above this the fixed signs answer alone.
+        'daily_limit' => (int) env('ERDETSPAM_AI_DAILY_LIMIT', 300),
+
+        // Where the model is reached. A setting, so the same code can use another region or host.
+        'base_url' => env('OPENAI_BASE_URL', 'https://api.openai.com/v1'),
+        'key' => env('OPENAI_API_KEY', ''),
+
+        // A dated snapshot, so the model does not change under us without a new trial.
+        'model' => env('OPENAI_MODEL', 'gpt-5.5-2026-04-23'),
+        'reasoning_effort' => env('OPENAI_REASONING_EFFORT', 'low'),
+        'timeout' => (int) env('OPENAI_TIMEOUT', 20),
+    ],
+
+    // Asks Google Web Risk whether the sites a mail links to are on its list of unsafe sites.
+    // Only the host name is sent. Off until the switch says "on" and a key is in place:
+    // anything else, a typo included, leaves it off.
+    'unsafe_sites' => [
+        'enabled' => strtolower(trim((string) env('ERDETSPAM_UNSAFE_SITES', 'off'))) === 'on'
+            && (string) env('GOOGLE_WEB_RISK_KEY', '') !== '',
+        'key' => env('GOOGLE_WEB_RISK_KEY', ''),
+
+        // Lookups per day. 3,000 a day stays under the 100,000 a month that are free.
+        'daily_limit' => (int) env('ERDETSPAM_UNSAFE_SITES_DAILY_LIMIT', 3000),
+
+        // Seconds per lookup. The citizen is waiting, and a mail can cost four lookups.
+        'timeout' => 3,
+    ],
+
 ];

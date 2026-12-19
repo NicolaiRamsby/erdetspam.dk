@@ -64,7 +64,7 @@
 
                         @include('mail.partials.about', ['subject' => $aboutSubject, 'sender' => $aboutSender])
 
-                        @include('mail.partials.reasons', ['reasons' => $reasons])
+                        @include('mail.partials.reasons', ['reasons' => $reasons, 'sourceNote' => $sourceNote])
 
                         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
                             <tr>

@@ -27,6 +27,7 @@ final class ReplyMail extends Mailable
 
     /**
      * @param  list<string>  $reasons
+     * @param  string|null  $sourceNote  Our own fixed words about where a reason comes from, shown under the reasons.
      */
     public function __construct(
         public Advice $advice,
@@ -34,6 +35,7 @@ final class ReplyMail extends Mailable
         array $reasons = [],
         ?string $aboutSubject = null,
         ?string $aboutSender = null,
+        public ?string $sourceNote = null,
     ) {
         // Everything quoted from the suspicious mail is made unclickable before it reaches a view.
         $this->reasons = array_map(Defang::text(...), $reasons);

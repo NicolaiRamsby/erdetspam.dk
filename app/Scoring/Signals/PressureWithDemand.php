@@ -17,6 +17,7 @@ final class PressureWithDemand implements Signal
         '/tidsfrist|bortfalder|hurtigst muligt|handling påkrævet|advarsel|for at undgå|sidste (chance|påmindelse|varsel)|risikerer at|straks|omgående/u',
         '/within \d+ (days|hours)|action required|immediately|urgent|to avoid|final notice|did not go through|will be (suspended|closed|deleted|terminated)/u',
         '/keep your [\w ]{0,30}(active|running)/u',
+        '/sat på pause/u',
     ];
 
     private const DEMAND = [

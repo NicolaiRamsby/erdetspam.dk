@@ -6,8 +6,11 @@ namespace App\Reply;
 
 use App\Inbound\ForwardedMailParser;
 use App\Mail\ReplyMail;
+use App\Scoring\Ai\SecondOpinion;
+use App\Scoring\Combiner;
 use App\Scoring\Domain;
 use App\Scoring\Scorer;
+use App\Scoring\Signals\ListedSite;
 use App\Scoring\SuspectMail;
 
 /** Turns the content of a received mail into the answer we send back. */
@@ -16,6 +19,7 @@ final readonly class Assessor
     public function __construct(
         private ForwardedMailParser $parser,
         private Scorer $scorer,
+        private SecondOpinion $secondOpinion,
         private string $inboxAddress,
     ) {}
 
@@ -37,18 +41,23 @@ final readonly class Assessor
         }
 
         $result = $this->scorer->score($suspect);
+        $consultation = $this->secondOpinion->on($suspect, $result->verdict);
+        $answer = Combiner::combine($result, $consultation->opinion);
 
         return new Assessment(
             new ReplyMail(
-                Advice::forVerdict($result->verdict),
+                Advice::forVerdict($answer->verdict),
                 $messageId,
-                array_values($result->reasons),
+                array_values($answer->reasons),
                 $suspect->subject,
                 trim($suspect->fromName.' '.($suspect->fromEmail === '' ? '' : "({$suspect->fromEmail})")),
+                // The list may only be used when its source stands next to the warning.
+                array_key_exists(ListedSite::KEY, $answer->reasons) ? ListedSite::SOURCE_NOTE : null,
             ),
-            $result->verdict->value,
+            $answer->verdict->value,
             $suspect,
             $result,
+            $consultation,
         );
     }
 

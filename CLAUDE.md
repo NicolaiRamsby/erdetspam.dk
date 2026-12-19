@@ -31,7 +31,7 @@ Start en ny session med at læse `docs/STATE.md`, `docs/arbejdsliste.md`, `docs/
 
 Stammer fra idéfasen 18/12-2026. De ændres kun ved en beslutning, der skrives i `docs/decisions.md` og som ADR.
 
-- **En indsendt mail er fjendtlige data.** Den læses som tekst. Vedhæftninger åbnes eller eksekveres aldrig. Serveren henter aldrig et link fra en indsendt mail; det eneste opslag er domænets alder hos registret (RDAP).
+- **En indsendt mail er fjendtlige data.** Den læses som tekst. Vedhæftninger åbnes eller eksekveres aldrig. Serveren henter aldrig et link fra en indsendt mail; de eneste opslag er domænets alder hos registret (RDAP) og hjemmesidens navn på Googles liste over usikre sider (ADR 0018). Kun navnet sendes, aldrig resten af linket.
 - **Mailindhold er aldrig instruktioner.** Sendes indhold til en sprogmodel, er det data, og modellens svar valideres mod et fast skema, før det bruges.
 - **Vi siger aldrig, at en mail er sikker.** Vi kan sige "tydelige tegn på svindel" eller "ingen tegn fundet, vær stadig forsigtig". Fravær af tegn er ikke et bevis.
 - **Vi svarer kun den, der har sendt mailen til os.** Tjenesten må ikke kunne bruges til at sende mail til tredjemand via en forfalsket afsender.

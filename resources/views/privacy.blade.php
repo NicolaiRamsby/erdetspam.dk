@@ -88,6 +88,17 @@
             Din mail bliver behandlet i EU. Firmaerne er amerikansk ejede og har forpligtet sig til
             at følge EU's regler, hvis oplysninger kommer uden for EU.
         </p>
+
+        @if (config('erdetspam.unsafe_sites.enabled'))
+            {{-- Shown only while we actually ask: the page says what happens, not what could happen.
+                 After the lines about the three firms above, which are not written about Google. --}}
+            <h3 class="mt-10 text-subtitle font-bold">Google</h3>
+            <p class="mt-1 max-w-read">
+                Vi spørger Google, om de hjemmesider, mailen linker til, står på deres liste over usikre sider.
+                Google får kun hjemmesidens navn, for eksempel eksempel.dk.
+                De får ikke mailen, ikke din adresse og ikke resten af linket.
+            </p>
+        @endif
     </x-ui.section>
 
     <x-ui.section id="rettigheder" title="Dine rettigheder">
