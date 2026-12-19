@@ -14,6 +14,8 @@
 | [0008](0008-svarmailens-form.md) | Svarmailens form | Gælder |
 | [0009](0009-dataansvar-og-retsgrundlag.md) | Dataansvar og retsgrundlag | Gælder |
 | [0010](0010-ingen-cookies-paa-offentlige-sider.md) | Ingen cookies på offentlige sider | Gælder |
+| [0011](0011-numre-og-hjaelp-staar-paa-siden.md) | Numre og hjælp står på siden, ikke i svarmailen | Gælder |
+| [0012](0012-eksemplerne-skriver-vi-selv.md) | Eksemplerne på svindelmails skriver vi selv | Gælder |
 
 ## Sådan skrives en ny
 

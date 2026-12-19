@@ -8,6 +8,15 @@ return [
     // and tests/Feature/SeoTest.php fails when a public page is missing from it.
     'pages' => [
         'home',
+        'scams',
+        'scams.package',
+        'scams.tax',
+        'scams.mitid',
+        'scams.bill',
+        'scams.bank',
+        'scams.extortion',
+        'help',
+        'questions',
         'privacy',
     ],
 

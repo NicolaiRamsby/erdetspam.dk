@@ -4,7 +4,7 @@ Retningen hedder "den hjælpsomme nabo": rolig, venlig og til at forstå for en 
 
 ## Den røde tråd
 
-1. **Farve betyder svar.** Siden er grøn og rolig. Rød, gul, blå og grå bruges kun til de fire svar.
+1. **Farve betyder svar.** Siden er grøn og rolig. Rød, gul, blå og grå bruges kun til de fire svar. Eneste undtagelse er de opdigtede eksempler på svindelmails, hvor tegnene er markeret med rød.
 2. **Aldrig farve alene.** Et svar består altid af farve, ikon og ord.
 3. **Én ting ad gangen.** Hvert skærmbillede har én handling og højst én grøn knap.
 4. **Stort, rundt og med luft.** Mindste tekst er 18 px, brødtekst 20 px, knapper mindst 56 px høje, og teksten står til venstre.
@@ -29,6 +29,22 @@ Retningen hedder "den hjælpsomme nabo": rolig, venlig og til at forstå for en 
 bin/brand-images.sh http://localhost:8000
 ```
 
+## Sider med indhold
+
+Siderne under `/svindelmails`, `/hjaelp` og `/spoergsmaal` er bygget af disse komponenter. De står alle i designguiden.
+
+| Komponent | Bruges til |
+|---|---|
+| `ui/nav` | Menuen med fire tekstlinks, øverst og nederst på alle sider. Forsiden har den kun nederst: den har én ting at gøre, og fire valg før overskriften tager opmærksomheden fra den. Siden, man står på, er markeret øverst. Ingen menu, der skal foldes ud: på en telefon står linkene på to linjer. |
+| `ui/nav-card` | En vej videre til en anden side. Hele kortet kan trykkes. |
+| `ui/mail-example` og `ui/mark` | Det opdigtede eksempel på en falsk mail i en stiplet ramme, mærket "Eksempel på en falsk mail". `ui/mark` sætter rød baggrund og et rødt tal på et tegn. Intet i eksemplet kan trykkes på ([ADR 0012](adr/0012-eksemplerne-skriver-vi-selv.md)). |
+| `ui/step` med `tone="fraud"` | Forklaringen af et tegn. Tallet er rødt og er det samme som i eksemplet. Uden `tone` er trinnet grønt og betyder "det skal du gøre". |
+| `ui/phone` | Et nummer, man kan trykke på, med åbningstid og link til stedet, nummeret er hentet fra. Nummeret læses fra `config/help.php` og skrives aldrig i en side ([ADR 0011](adr/0011-numre-og-hjaelp-staar-paa-siden.md)). |
+| `ui/question` | Et spørgsmål med svaret synligt. Intet foldes ud. |
+| `scam/page` | Skelettet for en side om én type svindelmail: eksempel, tegnene, hvad man gør, hvad afsenderen selv siger, og hvem man ringer til, hvis man har trykket. |
+
+En knap med et telefonnummer er hvid med grøn kant, så reglen om højst én grøn knap pr. skærmbillede holder, også når to numre står ved siden af hinanden.
+
 ## Svarmailen
 
 Mailen følger samme udtryk, men med det et mailprogram kan vise:
@@ -49,6 +65,7 @@ Mailen følger samme udtryk, men med det et mailprogram kan vise:
 
 - Al tekst har samme mørke farve. Ingen grå tekst, ingen kursiv, ingen hele ord med stort.
 - Ny farve eller ny komponent tilføjes først i designguiden og bruges derefter.
+- Rød markering og røde tal bruges kun i et opdigtet eksempel og i forklaringen lige under det. Aldrig til at fremhæve noget i sidens egen tekst.
 - En fejlbesked står over feltet, ikke under, så den ses uden at rulle.
 - En bekræftelse må ikke flytte indholdet. Den vises som en boble ved det, man trykkede på, og forsvinder selv.
 - "Ingen tegn på svindel" er grå, ikke grøn. Grøn læses som "sikker", og det lover vi aldrig.

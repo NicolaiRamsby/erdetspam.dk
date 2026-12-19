@@ -50,6 +50,14 @@
         </ul>
     </x-guide.example>
 
+    <x-guide.example name="x-ui.step tone=&quot;fraud&quot;" note="Samme trin, men rødt: tallet peger på et tegn i en opdigtet svindelmail. Bruges kun sammen med x-ui.mail-example.">
+        <ol class="space-y-8">
+            <x-ui.step number="1" tone="fraud" title="Adressen passer ikke til navnet">
+                Navnet siger PostNord, men adressen efter @ er en helt anden.
+            </x-ui.step>
+        </ol>
+    </x-guide.example>
+
     <x-guide.example name="x-ui.verdict-card" note="Forklarer et svar med mærkat og én sætning.">
         <ul class="grid gap-5 sm:grid-cols-2">
             <x-ui.verdict-card tone="fraud">
@@ -82,5 +90,39 @@
             <x-ui.field label="Mailens emne" name="demo_subject" hint="Det, der står øverst i mailen." value="Din pakke venter på dig" />
             <x-ui.field label="Mailens tekst" name="demo_text" multiline rows="3" />
         </div>
+    </x-guide.example>
+
+    <x-guide.example name="x-ui.nav" note="Menuen. Fire links med ord, øverst og nederst på alle sider. Forsiden har den kun nederst. Siden, man står på, er markeret øverst. To linjer på en telefon.">
+        <x-ui.card>
+            <x-ui.nav />
+        </x-ui.card>
+    </x-guide.example>
+
+    <x-guide.example name="x-ui.nav-card" note="En vej videre til en anden side. Hele kortet kan trykkes.">
+        <ul class="grid gap-5 sm:grid-cols-2">
+            <x-ui.nav-card href="#komponenter" title="Falsk mail om en pakke">
+                Din pakke er sat i bero, eller du skal betale et lille beløb for at få den.
+            </x-ui.nav-card>
+            <x-ui.nav-card href="#komponenter" title="Falsk mail om MitID">
+                Dit MitID skal fornyes, ellers bliver det spærret.
+            </x-ui.nav-card>
+        </ul>
+    </x-guide.example>
+
+    <x-guide.example name="x-ui.mail-example og x-ui.mark" note="En svindelmail, vi selv har skrevet. Aldrig en rigtig mail, aldrig et logo, og intet i den kan trykkes. Adresser ender på .example. De røde tal peger på tegnene og går igen i forklaringen under mailen.">
+        <x-ui.mail-example from="PostNord Levering" address="besked@pakke-levering.example" subject="Din pakke kunne ikke leveres" action="Bekræft adresse">
+            <p>Kære kunde.</p>
+            <p>Betal 19 kr. <x-ui.mark number="2">inden 24 timer</x-ui.mark>. Ellers sendes pakken retur.</p>
+        </x-ui.mail-example>
+    </x-guide.example>
+
+    <x-guide.example name="x-ui.phone" note="Et telefonnummer, man kan trykke på, med åbningstid og et link til stedet, hvor nummeret står. Nummeret skrives aldrig i siden: det hentes fra config/help.php.">
+        <x-ui.phone contact="mitid_support" />
+    </x-guide.example>
+
+    <x-guide.example name="x-ui.question" note="Et spørgsmål med svaret synligt. Intet foldes ud.">
+        <x-ui.question title="Hvad koster det?">
+            Ingenting. Tjenesten er gratis og uden reklamer.
+        </x-ui.question>
     </x-guide.example>
 </x-guide.section>

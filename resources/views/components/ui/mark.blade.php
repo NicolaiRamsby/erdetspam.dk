@@ -1,0 +1,4 @@
+@props(['number'])
+
+{{-- Points out a sign in a made-up mail. The same number stands by the explanation under the mail. The file ends without a line break: it would show as a space before a full stop. --}}
+<span {{ $attributes->class('whitespace-nowrap') }}>@if ($slot->isNotEmpty())<span class="whitespace-normal rounded-md bg-fraud-wash box-decoration-clone px-1 font-bold">{{ $slot }}</span>&nbsp;@endif<span class="inline-flex size-8 items-center justify-center rounded-full bg-fraud-ink align-middle text-note font-bold leading-none text-white"><span class="sr-only">Tegn </span>{{ $number }}</span></span>

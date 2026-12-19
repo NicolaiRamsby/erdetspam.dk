@@ -24,6 +24,10 @@ Kun det, Nicolai har besluttet, står under "Besluttet". Alt andet står åbent,
 | 19/12-2026 | Vi skriver ikke, hvad tjenesten ikke kan (billeder, skærmbilleder, vedhæftede filer), hverken på siden eller i svaret. |
 | 19/12-2026 | Deveo ApS er dataansvarlig, og retsgrundlaget er legitim interesse. Teksten står på `/privatliv`. En fejlet mail er væk inden for et døgn, og loggen gemmes i 14 dage. [ADR 0009](adr/0009-dataansvar-og-retsgrundlag.md) |
 | 19/12-2026 | Offentlige sider sætter ingen cookies og starter ingen session. [ADR 0010](adr/0010-ingen-cookies-paa-offentlige-sider.md) |
+| 19/12-2026 | Siden har tre områder med indhold: `/hjaelp`, `/spoergsmaal` og `/svindelmails` med seks typer. En menu med fire links står øverst og nederst på alle sider. |
+| 19/12-2026 | Forsiden har ingen menu øverst og intet afsnit med links til de tre områder. Menuen står i sidefoden, og under adressen står én linje til den, der allerede har trykket på et link. Forsiden har én ting at gøre. |
+| 19/12-2026 | Numre og links til hjælp står på siden `/hjaelp`, ikke i svarmailen. Hvert nummer står ét sted i koden med kilde og kontroldato og kontrolleres hver tredje måned. [ADR 0011](adr/0011-numre-og-hjaelp-staar-paa-siden.md) |
+| 19/12-2026 | Eksemplerne på svindelmails skriver vi selv: ingen rigtige mails, ingen logoer, intet der kan trykkes på, og adresser der ender på `.example`. [ADR 0012](adr/0012-eksemplerne-skriver-vi-selv.md) |
 | 19/12-2026 | AI-vurdering skal bygges senere, som et ekstra lag eller en kontakt Nicolai styrer (faste tegn, AI eller begge dele). Formen er ikke valgt, se [arbejdslisten](arbejdsliste.md). |
 
 ## Valgt under bygningen
@@ -39,9 +43,11 @@ Claudes valg i første udgave. De gælder, indtil Nicolai ændrer dem.
 | Indsendte mails gemmes ikke. Jobbet i køen er krypteret, og kun udfald, score og tegn gemmes. | Mailen indeholder andres personoplysninger. [ADR 0005](adr/0005-indsendte-mails-gemmes-ikke.md) |
 | Svaret har ingen links, og alt citeret fra den mistænkelige mail gøres uklikbart. | Vores svar må aldrig kunne føre nogen ind på svindlerens side. |
 | Ugyldig signatur fra Mailgun giver 403, ikke 406. | Mailgun prøver igen ved 403, så en forkert nøgle hos os ikke koster mails. |
-| Svarmailen nævner ingen telefonnumre eller navngivne hjælpetjenester. | Numre og tilbud skal kontrolleres, før de sendes til folk i en presset situation. |
 | Designet er "den hjælpsomme nabo": grønt, rundt og roligt, se [design.md](design.md). | Skal være let, forståeligt og trygt, og må ikke ligne en myndighed, som svindlere efterligner. |
 | "Ingen tegn på svindel" vises i grå, ikke grøn. | Grøn læses som "sikker", og det lover vi aldrig. |
+| Tegnene i de opdigtede eksempler er markeret med rød, og de samme røde tal går igen i forklaringen under eksemplet. | Rød betyder svindel i svarene, og eksemplet viser en svindelmail. Det er den eneste brug af en svarfarve uden for et svar. |
+| Siderne om svindelmails skriver kun det om en afsender, som afsenderen selv eller en myndighed skriver, med link til stedet. Ingen tal og ingen "de fleste". | Et forkert "det gør de aldrig" kan få nogen til at stole på en falsk mail eller mistro en ægte. |
+| Siden om afpresningsmails har sine egne tre trin (betal ikke, svar ikke, slet mailen) i stedet for "videresend den til os". | Svaret er det samme hver gang, og læseren skal ikke vente på en vurdering. |
 
 ## Retning, ikke besluttet
 
@@ -50,9 +56,8 @@ Claudes valg i første udgave. De gælder, indtil Nicolai ændrer dem.
 ## Åbent
 
 1. **Ordlyden i svarene** skal afprøves på ikke-tekniske læsere.
-2. **Skal svaret henvise til konkrete hjælpetjenester** (bankens spærrenummer, politiets anmeldelse), og hvilke?
-3. **Er afsenderværnet for strengt?** Borgere hos små mailudbydere uden SPF og DKIM får intet svar og ingen forklaring.
-4. **AI-vurdering:** ekstra lag eller kontakt, hvornår er en mail "i tvivl", og hvad må sendes til modellen? Spørgsmålene står i [arbejdslisten](arbejdsliste.md).
-5. **Billeder og skærmbilleder.** Mange svindelmails er næsten kun billeder.
-6. **Følsomme oplysninger og resten af GDPR.** En videresendt mail kan indeholde helbredsoplysninger og CPR-numre, og legitim interesse alene dækker dem ikke. En jurist skal se på det, før en partner anbefaler tjenesten. Det og de øvrige uafklarede punkter (postadressen på siden, fejllog, backup, Mailguns genforsøg) står sidst i [specen for privatlivsteksten](specs/2026-12-19-privatlivstekst.md).
-7. **Flere afsendere (white-label).** Se "Retning".
+2. **Er afsenderværnet for strengt?** Borgere hos små mailudbydere uden SPF og DKIM får intet svar og ingen forklaring.
+3. **AI-vurdering:** ekstra lag eller kontakt, hvornår er en mail "i tvivl", og hvad må sendes til modellen? Spørgsmålene står i [arbejdslisten](arbejdsliste.md).
+4. **Billeder og skærmbilleder.** Mange svindelmails er næsten kun billeder.
+5. **Følsomme oplysninger og resten af GDPR.** En videresendt mail kan indeholde helbredsoplysninger og CPR-numre, og legitim interesse alene dækker dem ikke. En jurist skal se på det, før en partner anbefaler tjenesten. Det og de øvrige uafklarede punkter (postadressen på siden, fejllog, backup, Mailguns genforsøg) står sidst i [specen for privatlivsteksten](specs/2026-12-19-privatlivstekst.md).
+6. **Flere afsendere (white-label).** Se "Retning".

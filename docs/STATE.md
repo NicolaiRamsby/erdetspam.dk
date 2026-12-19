@@ -11,8 +11,9 @@ Første udgave er i drift på erdetspam.dk: en mail videresendt til `tjek@erdets
 - Designet er fastlagt i [design.md](design.md) og bygget som komponenter. Forside, svarmail og testside er bygget på det.
 - Siden fortæller søgemaskiner og delingstjenester, hvad den er: sitemap, canonical, delingsdata med billede og ikoner ([specs/2026-12-19-seo-grundlag.md](specs/2026-12-19-seo-grundlag.md)). Filerne under `/build/` gemmes i et år hos den besøgende. Domænet er verificeret i Google Search Console under Deveo-kontoen med en TXT-post i Cloudflare, som skal blive stående, og sitemappet er indsendt.
 - Siden `/privatliv` fortæller, hvem der står bag (Deveo ApS), hvad der sker med mailen, og hvad der gemmes. Offentlige sider sætter ingen cookies ([specs/2026-12-19-privatlivstekst.md](specs/2026-12-19-privatlivstekst.md)). Kontaktadressen `kontakt@erdetspam.dk` kræver en rute i Mailgun.
+- Siden har indhold til den, der søger eller allerede har klikket ([specs/2026-12-19-indholdssider.md](specs/2026-12-19-indholdssider.md)): `/svindelmails` med seks typer, hver med et opdigtet eksempel, tegnene og hvad man gør; `/hjaelp` med numre til spærring af kort, MitID, hotline, politi og rådgivning; `/spoergsmaal` med spørgsmål og svar om tjenesten. En menu med fire links står øverst og nederst på alle sider; forsiden har den kun nederst og én linje under adressen til den, der allerede har trykket på et link. Numrene står i `config/help.php` og er kontrolleret 19/12-2026.
 - Drift: site i Forge med egen systembruger og MySQL, kø-worker på databasen, deploy ved push til GitHub (webhook til Forges deploy hook), Cloudflare foran, Mailgun (EU) for mail ind og ud. Begrundelsen står i [adr/0007](adr/0007-drift-forge-cloudflare-databasekoe.md).
-- Baggrund: [research/2026-12-18-eksisterende-tjenester.md](research/2026-12-18-eksisterende-tjenester.md) og [research/2026-12-18-signaltest.md](research/2026-12-18-signaltest.md).
+- Baggrund: [research/2026-12-18-eksisterende-tjenester.md](research/2026-12-18-eksisterende-tjenester.md), [research/2026-12-18-signaltest.md](research/2026-12-18-signaltest.md) og [research/2026-12-19-svindeltyper-og-hjaelp.md](research/2026-12-19-svindeltyper-og-hjaelp.md).
 
 ## Lokalt
 
@@ -27,4 +28,4 @@ På `/preview/test` kan en videresendt mail indsættes som tekst, så man ser hv
 
 ## Hvad nu
 
-Det, der mangler, før adressen deles, opgaverne for at blive fundet på Google, og opgaverne til senere (AI-vurdering, vejledninger pr. mailprogram) står i [arbejdsliste.md](arbejdsliste.md). De åbne beslutninger står i [decisions.md](decisions.md).
+Det, der mangler, før adressen deles, opgaverne for at blive fundet på Google, den faste kontrol af numrene, og opgaverne til senere (AI-vurdering, vejledninger pr. mailprogram) står i [arbejdsliste.md](arbejdsliste.md). De åbne beslutninger står i [decisions.md](decisions.md).

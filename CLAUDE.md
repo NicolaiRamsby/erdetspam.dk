@@ -66,6 +66,9 @@ Laravel 13, Blade + Tailwind v4 (Vite), Pest, Pint. Indgående og udgående mail
 - `app/Reply/` + `app/Mail/ReplyMail.php` + `resources/views/mail/`: svarets tekst og udseende.
 - `resources/views/home.blade.php`: forsiden, bygget af komponenterne i `resources/views/components/ui/`.
 - `resources/views/privacy.blade.php`: `/privatliv`. Teksten er et løfte: ændres det, der gemmes, eller hvem der får oplysninger, så ret teksten med. Offentlige sider sætter ingen cookies (gruppen `stateful` i `bootstrap/app.php` er kun til `/preview`).
+- `resources/views/scams/` + `resources/views/components/scam/page.blade.php` + `config/scams.php`: siderne under `/svindelmails`. Eksemplerne er opdigtede og kan ikke trykkes på ([ADR 0012](docs/adr/0012-eksemplerne-skriver-vi-selv.md)). Om en afsender skrives kun det, afsenderen selv eller en myndighed skriver, med link, og kun det, researchen har mærket "Ja".
+- `resources/views/help.blade.php` + `config/help.php`: `/hjaelp`. Numre, åbningstider, kilder og kontroldato står kun i `config/help.php` ([ADR 0011](docs/adr/0011-numre-og-hjaelp-staar-paa-siden.md)). Ret aldrig et nummer uden at læse det på kildens egen side og sætte `checked_on`.
+- `resources/views/questions.blade.php`: `/spoergsmaal`. Menuen ligger i `resources/views/components/ui/nav.blade.php`.
 - `config/seo.php` + `resources/views/components/ui/head-meta.blade.php`: sitemap, canonical og delingsdata. En ny offentlig side skrives ind i `config/seo.php`.
 - `resources/views/components/ui/` + `config/design.php`: designets komponenter og farver. Vises samlet på `/preview/design`. Svarmailen læser farverne via `App\Design\Palette`.
 - Test af en ændring: `./vendor/bin/pest --filter=<navn>`. Lokalt: indsæt en mail på `/preview/test`, eller se svarmails på `/preview/mail/{udfald}`.

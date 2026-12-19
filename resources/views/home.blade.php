@@ -1,6 +1,7 @@
 <x-ui.layout
     title="Er det spam? Få tjekket en mail, du er i tvivl om"
     description="Har du fået en mail, du er i tvivl om? Videresend den til os, så svarer vi dig på mail, om den ligner svindel. Det er gratis."
+    :menu="false"
 >
     <section class="mx-auto max-w-3xl px-5 pb-10 pt-8 sm:px-8 sm:pt-14">
         <h1 class="text-display font-bold">Er du i tvivl om en mail?</h1>
@@ -12,6 +13,11 @@
         <x-ui.address class="mt-10" :address="$inboxAddress" />
 
         <p class="mt-6 font-bold">Det er gratis. Du skal ikke oprette dig eller installere noget.</p>
+
+        <p class="mt-6 max-w-read">
+            <span class="block">Har du allerede trykket på et link?</span>
+            <x-ui.link :href="route('help')">Se, hvem du skal ringe til</x-ui.link>
+        </p>
     </section>
 
     <x-ui.section id="saadan" title="Sådan gør du">

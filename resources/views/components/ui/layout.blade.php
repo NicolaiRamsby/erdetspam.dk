@@ -1,4 +1,4 @@
-@props(['title', 'description'])
+@props(['title', 'description', 'menu' => true])
 
 <!DOCTYPE html>
 <html lang="da">
@@ -18,10 +18,15 @@
     </a>
 
     <header>
-        <div class="mx-auto flex max-w-3xl items-center px-5 py-5 sm:px-8">
-            <a href="/" class="rounded-full focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink">
+        <div class="mx-auto max-w-3xl px-5 pb-2 pt-5 sm:px-8">
+            <a href="{{ route('home') }}" class="inline-block rounded-full focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ink">
                 <x-ui.logo />
             </a>
+
+            {{-- The front page has one thing to do, so the menu only stands at its foot. --}}
+            @if ($menu)
+                <x-ui.nav class="mt-4" />
+            @endif
         </div>
     </header>
 
@@ -31,7 +36,9 @@
 
     <footer class="mt-16 border-t-2 border-line-soft">
         <div class="mx-auto max-w-3xl px-5 py-8 sm:px-8">
-            <p>erdetspam.dk er gratis og uden reklamer.</p>
+            <x-ui.nav placement="footer" />
+
+            <p class="mt-6">erdetspam.dk er gratis og uden reklamer.</p>
             <p class="mt-2"><x-ui.link :href="route('privacy')">Sådan passer vi på din mail</x-ui.link></p>
         </div>
     </footer>
