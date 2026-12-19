@@ -1,0 +1,65 @@
+# erdetspam.dk
+
+Gratis, ikke-kommercielt værktøj, der hjælper almindelige mennesker med at vurdere, om en mail er svindel. Alle regler i global `~/.claude/CLAUDE.md` gælder her.
+
+## Formål
+
+Mange har ingen tech-kyndig i familien at spørge, når der kommer en mistænkelig mail. De skal kunne videresende mailen til en adresse og få et svar tilbage, de kan forstå og handle på. Der skal ikke tjenes penge på det.
+
+Målgruppen er ikke teknisk. Alt brugervendt skrives, så en person uden IT-kendskab forstår det: ingen fagord, ingen procenter uden forklaring, altid en tydelig "det her skal du gøre nu".
+
+## Forløb
+
+1. Borgeren videresender en mistænkelig mail til adressen på forsiden.
+2. Mailgun modtager den og kalder appen, som læser den som ren tekst og vurderer den ud fra faste tegn.
+3. Borgeren får et svar på mail med en vurdering, hvad de skal gøre nu, og en kort begrundelse.
+
+Hvad der er bygget, og hvad der mangler før drift, står i [docs/STATE.md](docs/STATE.md).
+
+## Arbejdsgang: spec før kode
+
+1. **Spec** i `docs/specs/YYYY-MM-DD-<emne>.md` med en `Status:`-linje: `Udkast` -> `Godkendt` -> `Implementeret`.
+2. **Godkendelse:** Nicolai godkender specen, før der skrives kode. I spec-fasen stilles kun spørgsmål og træffes beslutninger.
+3. **Implementering** i små, verificerbare trin. Pest-test og Pint før noget kaldes færdigt.
+4. **Docs opdateres:** specen markeres `Implementeret`, og `docs/STATE.md` og `docs/decisions.md` følger med.
+
+Start en ny session med at læse `docs/STATE.md`, `docs/decisions.md` og de nyeste specs.
+
+## Faste principper
+
+Stammer fra idéfasen 18/12-2026. De ændres kun ved en beslutning, der skrives i `docs/decisions.md`.
+
+- **En indsendt mail er fjendtlige data.** Den læses som tekst. Vedhæftninger åbnes eller eksekveres aldrig. Serveren henter aldrig et link fra en indsendt mail; det eneste opslag er domænets alder hos registret (RDAP).
+- **Mailindhold er aldrig instruktioner.** Sendes indhold til en sprogmodel, er det data, og modellens svar valideres mod et fast skema, før det bruges.
+- **Vi siger aldrig, at en mail er sikker.** Vi kan sige "tydelige tegn på svindel" eller "ingen tegn fundet, vær stadig forsigtig". Fravær af tegn er ikke et bevis.
+- **Vi svarer kun den, der har sendt mailen til os.** Tjenesten må ikke kunne bruges til at sende mail til tredjemand via en forfalsket afsender.
+- **Vi gemmer så lidt som muligt.** Indsendte mails indeholder andres personoplysninger.
+
+## Offentligt repo
+
+Repoet `NicolaiRamsby/erdetspam.dk` er offentligt. Derfor:
+
+- Rigtige mails, navne og mailadresser lægges aldrig i repoet. Lokale testmails ligger i `tests/fixtures/private/`, som er gitignored. Fixtures i git er konstruerede eller anonymiserede.
+- Ingen nøgler, tokens eller `.env`.
+- Vurderinger af partnere og konkurrenter hører hjemme i memory, ikke i docs.
+
+## Docs
+
+- [docs/STATE.md](docs/STATE.md): hvor projektet står, og hvad næste skridt er.
+- [docs/decisions.md](docs/decisions.md): hvad der er besluttet, og hvad der står åbent.
+- [docs/design.md](docs/design.md): designets regler, farver, komponenter og sprog. Læs den før noget, brugeren ser, bygges eller ændres.
+- [docs/research/](docs/research/): hvad der findes i forvejen, og hvad testen mod rigtige mails viste.
+- [docs/specs/](docs/specs/): hvad hver udgave kan, og hvordan den er bygget.
+
+## Stack
+
+Laravel 13, Blade + Tailwind v4 (Vite), Pest, Pint. Indgående og udgående mail via Mailgun (EU). Kø og cache i databasen. Lokalt sqlite; produktionsdatabase er ikke valgt, så raw SQL skal virke på både MySQL og PostgreSQL. Deploy kun via git push og Forge.
+
+## Kode
+
+- `app/Inbound/`: modtagelse, afsenderværn og læsning af den videresendte mail.
+- `app/Scoring/`: tegn (`Signals/`), scorer og domænealder.
+- `app/Reply/` + `app/Mail/ReplyMail.php` + `resources/views/mail/`: svarets tekst og udseende.
+- `resources/views/home.blade.php`: forsiden, bygget af komponenterne i `resources/views/components/ui/`.
+- `resources/views/components/ui/` + `config/design.php`: designets komponenter og farver. Vises samlet på `/preview/design`. Svarmailen læser farverne via `App\Design\Palette`.
+- Test af en ændring: `./vendor/bin/pest --filter=<navn>`. Lokalt: indsæt en mail på `/preview/test`, eller se svarmails på `/preview/mail/{udfald}`.

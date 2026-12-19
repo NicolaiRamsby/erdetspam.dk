@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    /* Atkinson Hyperlegible is drawn for readers with low vision: the letters are hard to confuse. */
+    --font-sans: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif;
+
+    /* Brand palette. Same values as config/design.php, which the reply mail reads. */
+    --color-page: #f3f8f5;
+    --color-ink: #17332c;
+    --color-brand: #1e5b4f;
+    --color-brand-deep: #164439;
+    --color-brand-wash: #cfe7dd;
+    --color-line: #5f877a;
+    --color-line-soft: #c9ddd4;
+
+    /* Answer tones. The only place red, amber, blue and grey appear: colour means "answer". */
+    --color-fraud-ink: #8c1d18;
+    --color-fraud-wash: #fdecea;
+    --color-caution-ink: #6b3f00;
+    --color-caution-wash: #fff1d6;
+    --color-marketing-ink: #1d4770;
+    --color-marketing-wash: #e2ecf7;
+    --color-nosigns-ink: #3a4743;
+    --color-nosigns-wash: #e6ece9;
+
+    /* Type roles. Nothing is set smaller than "note" (18px). */
+    --text-display: clamp(2.375rem, 1.5rem + 3.6vw, 3.5rem);
+    --text-display--line-height: 1.1;
+    --text-display--letter-spacing: -0.015em;
+    --text-title: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem);
+    --text-title--line-height: 1.2;
+    --text-subtitle: 1.5rem;
+    --text-subtitle--line-height: 1.3;
+    --text-lead: 1.375rem;
+    --text-lead--line-height: 1.45;
+    --text-body: 1.25rem;
+    --text-body--line-height: 1.6;
+    --text-note: 1.125rem;
+    --text-note--line-height: 1.55;
+
+    /* Round, friendly shapes: pills for what you press, soft corners for what you read. */
+    --radius-card: 1.75rem;
+    --radius-field: 1rem;
+
+    /* About 65 characters of body text per line. */
+    --container-read: 38rem;
+}
