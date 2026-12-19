@@ -31,7 +31,7 @@ Nightwatch er ikke installeret i koden og modtager intet. Siden henter ingen skr
 
 ## Beslutninger
 
-1. **Dataansvarlig er Deveo ApS**, CVR-nr. 38994778, med postadressen fra CVR-registret. Henvendelser går til `kontakt@erdetspam.dk`, som Mailgun sender videre til Nicolais postkasse. Den private adresse står ikke i repoet. Postadressen står ikke på siden endnu, se "Ikke afklaret".
+1. **Dataansvarlig er Deveo ApS**, CVR-nr. 38994778, med postadressen fra CVR-registret. Henvendelser går til `kontakt@erdetspam.dk`, som appen sender videre til Nicolais postkasse ([ADR 0020](../adr/0020-kontaktmails-sendes-videre-af-appen.md)). Den private adresse står ikke i repoet. Postadressen står ikke på siden endnu, se "Ikke afklaret".
 2. **Retsgrundlaget er legitim interesse** (artikel 6, stk. 1, litra f) for både borgerens og andres oplysninger: at kunne give det svar, borgeren beder om, og at beskytte tjenesten mod misbrug. Samtykke er fravalgt, fordi det ikke kan indhentes fra dem, der er nævnt i mailen, og fordi en samtykkeboks er en hindring for målgruppen. Dem, der er nævnt i en videresendt mail, får ikke besked hver for sig (artikel 14, stk. 5, litra b). Teksten på siden er oplysningen.
 3. **Offentlige sider sætter ingen cookies.** Session og cookies er slået fra for de offentlige sider. Så er der intet cookiebanner, og ingen IP-adresser i databasen. De rækker, der lå i `sessions` fra før, slettes af en migration. De lokale sider under `/preview` beholder deres formular.
 4. **En fejlet mail slettes inden for et døgn.** Oprydningen køres hver time og fjerner alt over 12 timer.

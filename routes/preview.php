@@ -1,6 +1,7 @@
 <?php
 
 use App\Alerts\MissedReport;
+use App\Mail\ContactMail;
 use App\Mail\DailyChecksMail;
 use App\Mail\MissedRepliesMail;
 use App\Mail\OperatorMail;
@@ -54,7 +55,7 @@ Route::get('/preview/mail/{outcome}', function (Request $request, string $outcom
     );
 })->name('preview.mail');
 
-// Local only: the two mails to the operator, with made-up numbers.
+// Local only: the mails to the operator, with made-up numbers and a made-up mail to the contact address.
 Route::get('/preview/operator/{mail}', function (string $mail) {
     $now = CarbonImmutable::now();
 
@@ -73,6 +74,11 @@ Route::get('/preview/operator/{mail}', function (string $mail) {
             ['fraud' => 5, 'caution' => 3, 'marketing' => 2, 'no_signs' => 1, 'unreadable' => 1],
             148,
         )),
+        'contact' => new ContactMail(
+            'anna.jensen@example.com',
+            'Hvad gemmer I om mig?',
+            "Hej\n\nJeg sendte en mail til jer i går og vil gerne vide, hvad I har gemt om mig.\n\nJeg læste om det på https://erdetspam.dk/privatliv, men blev ikke helt klog på det.\n\nVenlig hilsen\nAnna Jensen",
+        ),
         default => abort(404),
     };
 })->name('preview.operator');

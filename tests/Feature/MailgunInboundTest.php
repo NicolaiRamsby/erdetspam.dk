@@ -15,10 +15,11 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
 use Tests\Support\FixedDomainAge;
 use Tests\Support\Forwards;
+use Tests\Support\MailgunPost;
 
 uses(RefreshDatabase::class);
 
-const SIGNING_KEY = 'test-signing-key';
+const SIGNING_KEY = MailgunPost::SIGNING_KEY;
 
 beforeEach(function () {
     config(['services.mailgun.webhook_signing_key' => SIGNING_KEY]);
@@ -29,24 +30,7 @@ beforeEach(function () {
 /** The fields Mailgun posts for a forward() route, signed like Mailgun signs them. */
 function mailgunPost(array $overrides = [], ?array $headers = null): array
 {
-    $timestamp = (string) time();
-    $token = bin2hex(random_bytes(25));
-
-    return array_merge([
-        'timestamp' => $timestamp,
-        'token' => $token,
-        'signature' => hash_hmac('sha256', $timestamp.$token, SIGNING_KEY),
-        'recipient' => 'tjek@erdetspam.dk',
-        'sender' => 'anna@example.com',
-        'from' => 'Anna Jensen <anna@example.com>',
-        'subject' => 'Fwd: Din pakke venter på dig',
-        'body-plain' => Forwards::gmail(),
-        'message-headers' => json_encode($headers ?? [
-            ['Message-Id', '<abc123@mail.example.com>'],
-            ['X-Mailgun-Spf', 'Pass'],
-            ['X-Mailgun-Dkim-Check-Result', 'Pass'],
-        ]),
-    ], $overrides);
+    return MailgunPost::fields($overrides, $headers);
 }
 
 it('answers a forwarded scam mail with a fraud verdict', function () {

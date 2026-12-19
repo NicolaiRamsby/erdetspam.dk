@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Alerts;
 
+use App\Jobs\ForwardContactMail;
 use App\Jobs\ProcessInboundMail;
 use App\Jobs\SendDailyLimitNotice;
 use Carbon\CarbonImmutable;
@@ -23,6 +24,8 @@ final class MissedReplies
     private const REPLIES = 'alerts:failed:replies';
 
     private const NOTICES = 'alerts:failed:notices';
+
+    private const CONTACTS = 'alerts:failed:contacts';
 
     private const OTHER = 'alerts:failed:other';
 
@@ -46,6 +49,7 @@ final class MissedReplies
             $this->count(match ($job) {
                 ProcessInboundMail::class => self::REPLIES,
                 SendDailyLimitNotice::class => self::NOTICES,
+                ForwardContactMail::class => self::CONTACTS,
                 default => self::OTHER,
             });
 
@@ -82,6 +86,7 @@ final class MissedReplies
         return new MissedReport(
             replies: (int) $this->cache->get(self::REPLIES, 0),
             notices: (int) $this->cache->get(self::NOTICES, 0),
+            contacts: (int) $this->cache->get(self::CONTACTS, 0),
             other: (int) $this->cache->get(self::OTHER, 0),
             refused: (int) $this->cache->get(self::REFUSED, 0),
             errors: array_values((array) $this->cache->get(self::ERRORS, [])),
@@ -99,6 +104,7 @@ final class MissedReplies
         $counted = [
             self::REPLIES => $reported->replies,
             self::NOTICES => $reported->notices,
+            self::CONTACTS => $reported->contacts,
             self::OTHER => $reported->other,
             self::REFUSED => $reported->refused,
         ];

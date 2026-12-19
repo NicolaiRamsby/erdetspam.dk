@@ -97,6 +97,11 @@ final class MissedRepliesMail extends Mailable
 
         return array_values(array_filter([
             match (true) {
+                $report->contacts === 1 => '1 mail til kontaktadressen blev ikke sendt videre.',
+                $report->contacts > 1 => "{$report->contacts} mails til kontaktadressen blev ikke sendt videre.",
+                default => null,
+            },
+            match (true) {
                 $report->notices === 1 => '1 besked om dagsgrænsen blev ikke sendt.',
                 $report->notices > 1 => "{$report->notices} beskeder om dagsgrænsen blev ikke sendt.",
                 default => null,
