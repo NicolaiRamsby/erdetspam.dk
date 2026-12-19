@@ -3,6 +3,14 @@
         <x-ui.logo />
     </x-guide.example>
 
+    <x-guide.example name="x-ui.logo-mark" note="Mærket alene: spørgsmålstegnet i den grønne cirkel. Bruges, hvor der ikke er plads til navnet, fx i fanen i browseren.">
+        <div class="flex items-end gap-6">
+            <x-ui.logo-mark class="size-20" />
+            <x-ui.logo-mark class="size-8" />
+            <x-ui.logo-mark class="size-4" />
+        </div>
+    </x-guide.example>
+
     <x-guide.example name="x-ui.address" note="Det vigtigste på hele siden: adressen og knappen, der kopierer den.">
         <x-ui.address :address="config('erdetspam.inbox_address')" />
     </x-guide.example>

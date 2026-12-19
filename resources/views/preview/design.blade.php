@@ -1,7 +1,7 @@
 <x-ui.layout title="Designguide (kun lokalt)" description="Farver, skrift, komponenter og sprog for erdetspam.dk">
     <section class="mx-auto max-w-3xl px-5 pb-6 pt-8 sm:px-8 sm:pt-12">
         <div class="flex items-center gap-5">
-            <x-ui.icon-bubble icon="mail-question" size="lg" />
+            <x-ui.logo-mark class="size-20 shrink-0" />
             <div>
                 <h1 class="text-display font-bold">Designguide</h1>
             </div>

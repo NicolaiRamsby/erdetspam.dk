@@ -1,6 +1,5 @@
 @php
     $icons = [
-        'mail-question' => 'Vores mærke: en mail, man er i tvivl om',
         'mail-forward' => 'Videresend',
         'copy' => 'Kopiér',
         'check' => 'Det lykkedes',

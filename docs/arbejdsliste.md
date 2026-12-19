@@ -58,12 +58,6 @@ Det skal specen afgøre:
 6. Hvad det koster pr. mail, og hvor loftet ligger.
 7. Hvordan det afprøves: det private testsæt med rigtige mails skal give mindst samme resultat som de faste tegn alene.
 
-### Et rigtigt logo
-
-Ønsket af Nicolai 19/12-2026. Mærket er i dag et ikon fra Tabler (konvolut med spørgsmålstegn) i en grøn cirkel ved siden af navnet. Det skal erstattes af et logo, der er tjenestens eget.
-
-Favicon, ikonet til hjemmeskærmen og delingsbilledet er lavet ud fra det nuværende mærke og laves om med `bin/brand-images.sh`, når logoet er valgt. Svarmailen viser mærket som et tegn uden billede og skal følge med ([design.md](design.md)).
-
 ### Hjælp over telefon med en stemmeagent
 
 Ønsket af Nicolai 19/12-2026 som noget, der skal undersøges: kan man bygge en stemmeagent i ElevenLabs, der hjælper dem, der ikke er gode til at bruge en computer? Ikke undersøgt, ikke specificeret og ikke bygget.

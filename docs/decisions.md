@@ -31,6 +31,7 @@ Kun det, Nicolai har besluttet, står under "Besluttet". Alt andet står åbent,
 | 19/12-2026 | AI-vurdering skal bygges senere, som et ekstra lag eller en kontakt Nicolai styrer (faste tegn, AI eller begge dele). Formen er ikke valgt, se [arbejdslisten](arbejdsliste.md). |
 | 19/12-2026 | Vejledninger i at videresende står under `/videresend` for Gmail, Outlook, Mail på iPhone og iPad og Mail på Mac. De er tekst uden skærmbilleder, skrevet efter producentens egen hjælp, med kilde og kontroldato i `config/guides.php`, og kontrolleres hvert år i oktober. [ADR 0013](adr/0013-vejledninger-efter-producentens-egen-hjaelp.md) |
 | 19/12-2026 | Afsenderværnet og grænserne står ved modtagelsen, før køen. Tre grænser: 20 pr. adresse pr. døgn, 60 pr. domæne pr. døgn (ikke for de store mailudbydere) og 200 pr. time og 1.000 pr. døgn for hele tjenesten. Den, der går over sin egen grænse, får én besked, ellers er vi tavse. [ADR 0014](adr/0014-graenser-ved-modtagelsen.md) |
+| 19/12-2026 | Mærket er et spørgsmålstegn i en grøn cirkel, og navnet står som før. [ADR 0015](adr/0015-maerket-er-spoergsmaalstegnet.md) |
 
 ## Valgt under bygningen
 
