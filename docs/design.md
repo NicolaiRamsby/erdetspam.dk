@@ -25,13 +25,15 @@ Retningen hedder "den hjælpsomme nabo": rolig, venlig og til at forstå for en 
 Mailen følger samme udtryk, men med det et mailprogram kan vise:
 
 - Ingen billeder og ingen hentet skrift. Så henter læserens mailprogram intet udefra, og mailen ser ens ud overalt. Skriften er Arial.
-- Ikoner er ét tegn i en farvet cirkel: mærket er et spørgsmålstegn i grøn, trinnene er tal, og hvert svar har sit tegn (`glyph` i `config/design.php`): × for svindel, ! for vær forsigtig, i for reklame og en streg for ingen tegn fundet.
-- Svaret står som mærkat med farve, tegn og ord. Ordet er det samme som på siden, og en test fejler, hvis de to kommer ud af trit.
+- Ikoner er ét tegn i en farvet cirkel: mærket er et spørgsmålstegn i grøn, trinnene er tal, og hvert svar har sit tegn (`glyph` i `config/design.php`): × for svindel, ! for vær forsigtig, i for reklame og en streg for ingen tegn på svindel.
+- Svaret står som mærkat med farve, tegn og ord. Ordet er det samme som på siden, og en test fejler, hvis de to kommer ud af trit. Mærkatet fylder hele bredden og har let rundede hjørner: som pille lignede det en knap, og der sker intet, når man trykker.
 - Brødtekst er 18 px, og kun svaret er større (26 px). Et mailprogram viser mailen i et smallere felt end en side, så 20 px virker råbende dér.
-- Rækkefølgen er svar, "Det skal du gøre nu", "har du allerede klikket", og først derefter hvilken mail og hvorfor. Det, læseren skal gøre, står på første skærm på en telefon.
+- Rækkefølgen er svar, trinnene, boksen til den, der allerede har gjort noget, og først derefter hvilken mail og hvorfor. Det, læseren skal gøre, står på første skærm på en telefon.
+- Trinnene hedder "Det skal du gøre nu" ved svindel og vær forsigtig, og "Det kan du gøre" ved reklame og ingen tegn på svindel. En ordre dér gør læseren urolig uden grund.
 - Kort: et trin er én kort sætning, en begrundelse er én sætning uden citater fra mailen, og fodnoten er én linje. Én begrundelse står som en sætning, flere som punkter.
-- Boksen "har du allerede klikket" har svarets egen lyse farve (rød eller gul), aldrig grøn. Grøn læses som "alt er godt".
-- Ingen links, og alt citeret fra den mistænkelige mail er gjort uklikbart.
+- Boksen til den, der allerede har gjort noget, har svarets egen lyse farve (rød eller gul), aldrig grøn. Grøn læses som "alt er godt". Den nævner kodeord, kortoplysninger og MitID, og den siger "ring selv".
+- Ingen links, og alt citeret fra den mistænkelige mail er gjort uklikbart, står i anførselstegn, er skåret til 80 tegn og har fået telefonnumre fjernet. Lange ord brydes, så mailen aldrig bliver bredere end skærmen.
+- Først i mailen står en skjult linje med det første, læseren skal gøre. Mailprogrammet viser den ved siden af emnet i indbakken.
 
 ## Regler
 
@@ -40,7 +42,7 @@ Mailen følger samme udtryk, men med det et mailprogram kan vise:
 - Ny farve eller ny komponent tilføjes først i designguiden og bruges derefter.
 - En fejlbesked står over feltet, ikke under, så den ses uden at rulle.
 - En bekræftelse må ikke flytte indholdet. Den vises som en boble ved det, man trykkede på, og forsvinder selv.
-- "Ingen tegn fundet" er grå, ikke grøn. Grøn læses som "sikker", og det lover vi aldrig.
+- "Ingen tegn på svindel" er grå, ikke grøn. Grøn læses som "sikker", og det lover vi aldrig.
 - Ikonerne er Tabler Icons (MIT), lagt ind i `ui/icon.blade.php`. Et ikon står aldrig uden ord.
 
 ## Sprog

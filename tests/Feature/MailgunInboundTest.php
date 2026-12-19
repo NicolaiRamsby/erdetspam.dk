@@ -51,10 +51,10 @@ it('answers a forwarded scam mail with a fraud verdict', function () {
         $html = $reply->render();
 
         return $reply->hasTo('anna@example.com')
-            && $reply->hasSubject('Svar fra erdetspam.dk: Det ligner svindel')
+            && $reply->hasSubject('Vores svar: Det ligner svindel')
             && str_contains($html, 'Det ligner svindel')
             && str_contains($html, 'Derfor vurderer vi sådan')
-            && str_contains($html, 'Ring til din bank');
+            && str_contains($html, 'Ring selv til din bank');
     });
     Mail::assertSentCount(1);
 });
@@ -72,7 +72,7 @@ it('says what to do before it says which mail and why', function () {
 
         foreach ([$reply->render(), $text] as $body) {
             $todo = mb_strpos($body, 'Det skal du gøre nu');
-            $bank = mb_strpos($body, 'Ring til din bank');
+            $bank = mb_strpos($body, 'Ring selv til din bank');
             $about = mb_strpos($body, 'Mailen, vi har kigget på');
             $why = mb_strpos($body, 'Derfor vurderer vi sådan');
 
@@ -141,15 +141,44 @@ it('explains how to forward when it cannot find a forwarded mail', function () {
     expect(Check::sole()->outcome)->toBe('unreadable');
 });
 
-it('does not assess its own answer when someone replies to it', function () {
-    $reply = "Tak for hjælpen!\n\nFra: erdetspam.dk <tjek@erdetspam.dk>\nSendt: 17. december 2026 09:20\n"
-        ."Til: Anna Jensen <anna@example.com>\nEmne: Svar fra erdetspam.dk: Det ligner svindel\n\nDet ligner svindel. Betal ikke, og ring til din bank.";
+function quotedAnswerFromUs(): string
+{
+    return "Tak for hjælpen!\n\nFra: erdetspam.dk <tjek@erdetspam.dk>\nSendt: 17. december 2026 09:20\n"
+        ."Til: Anna Jensen <anna@example.com>\nEmne: Vores svar: Det ligner svindel\n\nDet ligner svindel. Klik ikke på noget i mailen.";
+}
 
-    $this->post('/api/mailgun/inbound', mailgunPost(['subject' => 'SV: Svar fra erdetspam.dk: Det ligner svindel', 'body-plain' => $reply]))->assertOk();
+it('stays silent when someone replies to its answer', function () {
+    $this->post('/api/mailgun/inbound', mailgunPost(['subject' => 'SV: Vores svar: Det ligner svindel', 'body-plain' => quotedAnswerFromUs()]))->assertOk();
+
+    Mail::assertNothingSent();
+    expect(Check::count())->toBe(0);
+});
+
+it('does not assess a forwarded mail that claims to be its own answer', function () {
+    $this->post('/api/mailgun/inbound', mailgunPost(['subject' => 'VS: Vores svar: Det ligner svindel', 'body-plain' => quotedAnswerFromUs()]))->assertOk();
 
     Mail::assertSent(ReplyMail::class, fn (ReplyMail $answer) => str_contains($answer->render(), 'Vi kunne ikke finde mailen')
         && ! str_contains($answer->render(), 'Vores vurdering'));
     expect(Check::sole()->outcome)->toBe('unreadable');
+});
+
+it('never repeats a phone number from the suspicious mail', function () {
+    $forward = str_replace('Din pakke venter på dig', 'Ring 70 20 30 40 nu og spær dit kort', Forwards::gmail());
+
+    $this->post('/api/mailgun/inbound', mailgunPost(['body-plain' => $forward]))->assertOk();
+
+    Mail::assertSent(ReplyMail::class, fn (ReplyMail $reply) => str_contains($reply->render(), 'Ring (nummer fjernet) nu')
+        && ! str_contains($reply->render(), '70 20'));
+});
+
+it('shows the first thing to do next to the subject in the inbox', function () {
+    $this->post('/api/mailgun/inbound', mailgunPost())->assertOk();
+
+    Mail::assertSent(ReplyMail::class, function (ReplyMail $reply) {
+        $body = mb_substr($reply->render(), (int) mb_strpos($reply->render(), '<body'));
+
+        return str_starts_with(trim(strip_tags($body)), 'Klik ikke på noget i mailen');
+    });
 });
 
 it('stays silent when the sender cannot be verified', function () {

@@ -2,7 +2,7 @@
 
 {!! $advice->summary !!}
 
-Det skal du gøre nu:
+{!! $advice->stepsHeading !!}:
 
 @foreach ($advice->steps as $step)
 {{ $loop->iteration }}. {!! $step !!}
@@ -15,7 +15,7 @@ Det skal du gøre nu:
 
 Mailen, vi har kigget på:
 @if ($aboutSubject)
-Emne: {!! $aboutSubject !!}
+Emne: "{!! $aboutSubject !!}"
 @endif
 @if ($aboutSender)
 Afsender: {!! $aboutSender !!}

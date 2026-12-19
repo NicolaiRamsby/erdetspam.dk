@@ -21,7 +21,7 @@
     <div>
         <h3 class="text-subtitle font-bold">Svarenes farver</h3>
         <p class="mt-2 max-w-read">
-            De fire svar har hver sin farve, sit ikon og sine ord. "Ingen tegn fundet" er med vilje grå og ikke grøn. Grøn ville sige "den er sikker", og det lover vi aldrig.
+            De fire svar har hver sin farve, sit ikon og sine ord. "Ingen tegn på svindel" er med vilje grå og ikke grøn. Grøn ville sige "den er sikker", og det lover vi aldrig.
         </p>
 
         <ul class="mt-6 space-y-6">

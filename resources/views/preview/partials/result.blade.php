@@ -1,7 +1,8 @@
 @php
     $suspect = $assessment->suspect;
     $result = $assessment->result;
-    $isVerdict = $assessment->outcome !== \App\Reply\Advice::UNREADABLE;
+    $isReplyToUs = $assessment->reply === null;
+    $isVerdict = ! $isReplyToUs && $assessment->outcome !== \App\Reply\Advice::UNREADABLE;
 @endphp
 
 <x-ui.section id="resultat" title="Resultat">
@@ -11,12 +12,14 @@
             <dd>
                 @if ($isVerdict)
                     <x-ui.badge :tone="$assessment->outcome" />
+                @elseif ($isReplyToUs)
+                    Et svar på vores eget svar
                 @else
                     Vi kunne ikke finde mailen
                 @endif
             </dd>
             <dt class="font-bold">Score</dt>
-            <dd>{{ $assessment->score() }} (3 eller mere er svindel, 2 er vær forsigtig)</dd>
+            <dd>{{ $assessment->score() }} (3 eller mere er svindel, 2 er vær forsigtig, 1 er vær forsigtig, når mailen ikke ligner reklame)</dd>
             <dt class="font-bold">Tegn, der slog ud</dt>
             <dd class="space-y-3">
                 @forelse ($result?->reasons ?? [] as $key => $reason)
@@ -55,8 +58,12 @@
     @endif
 
     <h3 class="mt-12 text-subtitle font-bold">Svaret, vi ville sende</h3>
-    <p class="mt-2"><span class="font-bold">Emne:</span> {{ $assessment->reply->envelope()->subject }}</p>
+    @if ($isReplyToUs)
+        <p class="mt-2 max-w-read">Intet. Mailen er et svar på vores eget svar, og sådan et svarer vi ikke på.</p>
+    @else
+        <p class="mt-2"><span class="font-bold">Emne:</span> {{ $assessment->reply->envelope()->subject }}</p>
 
-    <iframe title="Svarmailen" srcdoc="{{ $assessment->reply->render() }}" class="mt-4 block w-full rounded-card border-2 border-line-soft bg-page" style="height: 900px;"
-            onload="this.style.height = this.contentDocument.documentElement.scrollHeight + 'px'"></iframe>
+        <iframe title="Svarmailen" srcdoc="{{ $assessment->reply->render() }}" class="mt-4 block w-full rounded-card border-2 border-line-soft bg-page" style="height: 900px;"
+                onload="this.style.height = this.contentDocument.documentElement.scrollHeight + 'px'"></iframe>
+    @endif
 </x-ui.section>

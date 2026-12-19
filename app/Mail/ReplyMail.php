@@ -13,7 +13,8 @@ use Symfony\Component\Mime\Email;
 
 /**
  * The answer to the citizen. It has its own subject with the answer in it, not "Re:" plus the
- * subject of the suspicious mail: that looked as if the scammer had written back.
+ * subject of the suspicious mail: that looked as if the scammer had written back. The subject
+ * is short because a phone shows about 33 characters, and our name is already the sender.
  */
 final class ReplyMail extends Mailable
 {
@@ -36,14 +37,14 @@ final class ReplyMail extends Mailable
     ) {
         // Everything quoted from the suspicious mail is made unclickable before it reaches a view.
         $this->reasons = array_map(Defang::text(...), $reasons);
-        $this->aboutSubject = $aboutSubject === null || $aboutSubject === '' ? null : Defang::text($aboutSubject);
-        $this->aboutSender = $aboutSender === null || $aboutSender === '' ? null : Defang::text($aboutSender);
+        $this->aboutSubject = $aboutSubject === null || $aboutSubject === '' ? null : Defang::quote($aboutSubject, 80);
+        $this->aboutSender = $aboutSender === null || $aboutSender === '' ? null : Defang::quote($aboutSender, 100);
     }
 
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Svar fra erdetspam.dk: '.$this->advice->headline,
+            subject: 'Vores svar: '.$this->advice->headline,
             using: [$this->markAsAutomaticReply(...)],
         );
     }

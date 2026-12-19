@@ -54,6 +54,12 @@ final class ProcessInboundMail implements ShouldBeEncrypted, ShouldQueue
             $this->mail->header('Message-Id'),
         );
 
+        if ($assessment->reply === null) {
+            Log::info('Inbound mail not answered', ['reason' => $assessment->outcome]);
+
+            return;
+        }
+
         Mail::to($this->mail->fromEmail)->send($assessment->reply);
         $this->record($assessment->outcome, $assessment->score(), $assessment->signalKeys());
     }

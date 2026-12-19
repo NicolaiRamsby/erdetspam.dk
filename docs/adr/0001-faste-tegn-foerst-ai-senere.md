@@ -21,6 +21,6 @@ AI-vurdering bygges senere. Udgangspunktet 18/12 var AI ved tvivl, via OpenAI i 
 
 ## Konsekvenser
 
-- Svindel, der ikke ligner de kendte mønstre, ender som "Ingen tegn fundet".
+- Svindel, der ikke ligner de kendte mønstre, ender som "Ingen tegn på svindel".
 - Mails, der næsten kun er et billede, kan ikke vurderes.
 - Når AI bygges, gælder [ADR 0003](0003-indsendt-mail-er-fjendtlige-data.md) og [ADR 0006](0006-fire-udfald-og-aldrig-sikker.md) stadig.

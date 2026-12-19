@@ -12,11 +12,17 @@ use App\Scoring\Verdict;
  * A step is one short thing to do: a worried reader remembers two or three, not a paragraph.
  *
  * The headline of a verdict is the same words as its badge in config/design.php, so the
- * answer reads the same on the site and in the mail.
+ * answer reads the same on the site and in the mail. The preheader is the line a mail program
+ * shows next to the subject: the first thing to do, so it helps before the mail is opened.
  */
 final readonly class Advice
 {
     public const UNREADABLE = 'unreadable';
+
+    private const MUST_DO = 'Det skal du gøre nu';
+
+    // Advertising and "no signs" call for nothing urgent, and a command there would worry the reader.
+    private const MAY_DO = 'Det kan du gøre';
 
     /**
      * @param  list<string>  $steps
@@ -27,6 +33,8 @@ final readonly class Advice
         public string $summary,
         public array $steps,
         public ?string $ifAlreadyActed,
+        public string $preheader,
+        public string $stepsHeading = self::MUST_DO,
     ) {}
 
     /** Only a real assessment may be presented as a verdict or carry the "we can be wrong" caveat. */
@@ -55,7 +63,8 @@ final readonly class Advice
                     'Svar ikke på mailen.',
                     'Slet mailen.',
                 ],
-                ifAlreadyActed: 'Har du allerede klikket på et link eller skrevet dine oplysninger? Ring til din bank med det samme. De kan spærre dit kort.',
+                ifAlreadyActed: 'Har du skrevet kodeord eller kortoplysninger, eller godkendt noget med MitID? Ring selv til din bank med det samme. De kan spærre dit kort.',
+                preheader: 'Klik ikke på noget i mailen, og svar ikke på den. Her står, hvad du skal gøre nu.',
             ),
             Verdict::Caution => new self(
                 outcome: $verdict->value,
@@ -66,7 +75,8 @@ final readonly class Advice
                     'Kontakt selv firmaet på et telefonnummer eller en hjemmeside, du kender i forvejen.',
                     'Er du i tvivl, så spørg en, du stoler på.',
                 ],
-                ifAlreadyActed: 'Har du allerede klikket på et link eller skrevet dine oplysninger? Ring til din bank, og fortæl, hvad der er sket.',
+                ifAlreadyActed: 'Har du skrevet kodeord eller kortoplysninger, eller godkendt noget med MitID? Ring selv til din bank, og fortæl, hvad der er sket.',
+                preheader: 'Klik ikke på noget i mailen. Kontakt selv firmaet på et nummer, du kender i forvejen.',
             ),
             Verdict::Marketing => new self(
                 outcome: $verdict->value,
@@ -78,17 +88,21 @@ final readonly class Advice
                     'Giv aldrig kodeord, kortoplysninger eller MitID, fordi en mail beder om det.',
                 ],
                 ifAlreadyActed: null,
+                preheader: 'Giv aldrig kodeord, kortoplysninger eller MitID, fordi en mail beder om det.',
+                stepsHeading: self::MAY_DO,
             ),
             Verdict::NoSigns => new self(
                 outcome: $verdict->value,
-                headline: 'Ingen tegn fundet',
+                headline: 'Ingen tegn på svindel',
                 summary: 'Vi har ikke fundet nogen af de tegn på svindel, vi kigger efter. Det betyder ikke, at mailen med sikkerhed er ægte.',
                 steps: [
-                    'Kender du afsenderen, og ventede du mailen? Så er den sandsynligvis i orden.',
                     'Beder mailen om penge, kodeord eller MitID? Så gå selv ind på firmaets hjemmeside i stedet for at klikke.',
+                    'Kender du afsenderen, og ventede du mailen? Det er godt, men ingen garanti.',
                     'Er du i tvivl, så spørg en, du stoler på.',
                 ],
                 ifAlreadyActed: null,
+                preheader: 'Mailen kan stadig være falsk. Her står, hvad du selv kan tjekke, før du klikker på noget.',
+                stepsHeading: self::MAY_DO,
             ),
         };
     }
@@ -105,6 +119,7 @@ final readonly class Advice
                 "Skriv {$inboxAddress} som modtager, og tryk på \"Send\".",
             ],
             ifAlreadyActed: null,
+            preheader: 'Videresend mailen til os en gang til. Her står, hvordan du gør, trin for trin.',
         );
     }
 }

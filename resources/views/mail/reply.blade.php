@@ -24,6 +24,8 @@
     <title>{{ $advice->headline }}</title>
 </head>
 <body style="margin:0; padding:0; background-color:{{ $page }};">
+{{-- Shown next to the subject in the inbox, hidden in the mail itself. Without it the inbox shows the logo and the label. --}}
+<div aria-hidden="true" style="display:none; max-height:0; max-width:0; overflow:hidden; mso-hide:all; font-size:1px; line-height:1px; color:#FFFFFF; opacity:0;">{{ $advice->preheader }}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:{{ $page }};">
     <tr>
         <td align="center" style="padding:24px 12px;">
@@ -46,7 +48,7 @@
 
                         <p style="margin:20px 0 22px 0;">{{ $advice->summary }}</p>
 
-                        <h2 style="margin:0 0 14px 0; font-size:22px; line-height:30px; color:{{ $ink }};">Det skal du gøre nu</h2>
+                        <h2 style="margin:0 0 14px 0; font-size:22px; line-height:30px; color:{{ $ink }};">{{ $advice->stepsHeading }}</h2>
                         @include('mail.partials.steps', ['steps' => $advice->steps])
 
                         @if ($advice->ifAlreadyActed)

@@ -30,6 +30,6 @@ return [
         'fraud' => ['token' => 'fraud', 'label' => 'Det ligner svindel', 'icon' => 'alert-octagon', 'glyph' => '×', 'ink' => '#8C1D18', 'wash' => '#FDECEA'],
         'caution' => ['token' => 'caution', 'label' => 'Vær forsigtig', 'icon' => 'alert-triangle', 'glyph' => '!', 'ink' => '#6B3F00', 'wash' => '#FFF1D6'],
         'marketing' => ['token' => 'marketing', 'label' => 'Det ligner reklame', 'icon' => 'speakerphone', 'glyph' => 'i', 'ink' => '#1D4770', 'wash' => '#E2ECF7'],
-        'no_signs' => ['token' => 'nosigns', 'label' => 'Ingen tegn fundet', 'icon' => 'search', 'glyph' => '–', 'ink' => '#3A4743', 'wash' => '#E6ECE9'],
+        'no_signs' => ['token' => 'nosigns', 'label' => 'Ingen tegn på svindel', 'icon' => 'search', 'glyph' => '–', 'ink' => '#3A4743', 'wash' => '#E6ECE9'],
     ],
 ];

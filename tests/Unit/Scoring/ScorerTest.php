@@ -70,6 +70,13 @@ it('recognises a newsletter as marketing', function () {
         ->and($result->reasons)->toBe([]);
 });
 
+it('asks for caution when a single weak sign is found outside advertising', function () {
+    $result = scorer()->score(suspect(['from_email' => 'bente.hansen@gmail.com']));
+
+    expect($result->score)->toBe(1)
+        ->and($result->verdict)->toBe(Verdict::Caution);
+});
+
 it('finds no signs in an ordinary personal mail', function () {
     expect(scorer()->score(suspect())->verdict)->toBe(Verdict::NoSigns);
 });

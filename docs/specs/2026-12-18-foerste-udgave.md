@@ -24,10 +24,12 @@ Status: Implementeret
 | Udfald | Hvornår | Overskrift i svaret |
 |---|---|---|
 | `fraud` | Score 3 eller mere | Det ligner svindel |
-| `caution` | Score 2 | Vær forsigtig |
+| `caution` | Score 2, eller score 1 når mailen ikke ligner reklame | Vær forsigtig |
 | `marketing` | Under 2, og mailen har afmeldingslink eller lignende | Det ligner reklame |
-| `no_signs` | Under 2 | Ingen tegn fundet |
-| `unreadable` | Ingen videresendt mail fundet, eller mailen er et svar på vores egen svarmail | Vi kunne ikke finde mailen (med vejledning i at videresende) |
+| `no_signs` | 0 | Ingen tegn på svindel |
+| `unreadable` | Ingen videresendt mail fundet, eller den videresendte mail er vores egen svarmail | Vi kunne ikke finde mailen (med vejledning i at videresende) |
+
+Et svar på vores egen svarmail ("SV:" eller "Re:" med vores mail citeret) får intet svar og tælles ikke.
 
 ## Tegn
 
@@ -43,9 +45,9 @@ Et nyt tegn er en klasse, der implementerer `Scoring\Signals\Signal`, og en linj
 
 ## Svarmailen
 
-- Skrevet til en læser uden IT-kendskab: mørk tekst på hvidt kort i 18 px, udfaldet øverst som mærkat med farve, tegn og ord (se [design.md](../design.md)), derefter "Det skal du gøre nu" som nummererede trin, så hvad man gør, hvis man allerede har klikket, og til sidst hvilken mail det handler om, og begrundelsen.
-- Ingen links. Alt, der citeres fra den mistænkelige mail (emne, afsender, domæner), gøres uklikbart, før det sættes ind.
-- Emnet er "Svar fra erdetspam.dk:" plus vurderingen, aldrig emnet fra den mistænkelige mail. Mailen er stadig et svar i sine headers (`In-Reply-To` og `References`) og er mærket som automatisk svar. Begrundelsen står i [ADR 0008](../adr/0008-svarmailens-form.md).
+- Skrevet til en læser uden IT-kendskab: mørk tekst på hvidt kort i 18 px, udfaldet øverst som mærkat med farve, tegn og ord (se [design.md](../design.md)), derefter nummererede trin ("Det skal du gøre nu" eller "Det kan du gøre"), så hvad man gør, hvis man allerede har givet oplysninger eller godkendt noget, og til sidst hvilken mail det handler om, og begrundelsen.
+- Ingen links. Alt, der citeres fra den mistænkelige mail (emne, afsender, domæner), gøres uklikbart, før det sættes ind. Emne og afsender skæres til, og telefonnumre i dem fjernes.
+- Emnet er "Vores svar:" plus vurderingen, aldrig emnet fra den mistænkelige mail. Et skjult uddrag med den første handling vises ved siden af emnet i indbakken. Mailen er stadig et svar i sine headers (`In-Reply-To` og `References`) og er mærket som automatisk svar. Begrundelsen står i [ADR 0008](../adr/0008-svarmailens-form.md).
 - Lokalt kan alle fem svar ses på `/preview/mail/{fraud|caution|marketing|no_signs|unreadable}`.
 
 ## Ikke med

@@ -37,6 +37,8 @@ final readonly class Scorer
             $score >= self::FRAUD_THRESHOLD => Verdict::Fraud,
             $score >= self::CAUTION_THRESHOLD => Verdict::Caution,
             $this->looksLikeMarketing($mail) => Verdict::Marketing,
+            // One weak sign is still a sign: the answer may not say "no signs" and then list one.
+            $score > 0 => Verdict::Caution,
             default => Verdict::NoSigns,
         };
 

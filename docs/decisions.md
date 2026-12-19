@@ -30,7 +30,7 @@ Claudes valg i første udgave. De gælder, indtil Nicolai ændrer dem.
 
 | Valg | Hvorfor |
 |---|---|
-| Score 3 giver "svindel", score 2 giver "vær forsigtig". | To stærke tegn, eller et stærkt og et svagt, skal til før vi siger svindel. Ét stærkt tegn alene rammer også ægte rykkere. |
+| Score 3 giver "svindel", score 2 giver "vær forsigtig". Score 1 giver også "vær forsigtig", medmindre mailen ligner reklame. | To stærke tegn, eller et stærkt og et svagt, skal til før vi siger svindel. Ét stærkt tegn alene rammer også ægte rykkere. Et svar må ikke sige "ingen tegn" og vise et tegn nedenunder. |
 | Vi svarer kun, når SPF eller DKIM bekræfter afsenderens domæne. Ellers intet svar. | Ellers kan en forfalsket afsender få os til at sende mail til tredjemand. [ADR 0004](adr/0004-svar-kun-til-bekraeftet-afsender.md) |
 | Vi svarer aldrig automatisk mail (autosvar, lister, bounces, vores eget domæne). | Forhindrer at to autosvar sender til hinanden i ring. |
 | Højst 20 svar pr. afsender pr. døgn. Derefter intet svar. | Misbrug og fejlkonfigurerede klienter. |
@@ -39,7 +39,7 @@ Claudes valg i første udgave. De gælder, indtil Nicolai ændrer dem.
 | Ugyldig signatur fra Mailgun giver 403, ikke 406. | Mailgun prøver igen ved 403, så en forkert nøgle hos os ikke koster mails. |
 | Svarmailen nævner ingen telefonnumre eller navngivne hjælpetjenester. | Numre og tilbud skal kontrolleres, før de sendes til folk i en presset situation. |
 | Designet er "den hjælpsomme nabo": grønt, rundt og roligt, se [design.md](design.md). | Skal være let, forståeligt og trygt, og må ikke ligne en myndighed, som svindlere efterligner. |
-| "Ingen tegn fundet" vises i grå, ikke grøn. | Grøn læses som "sikker", og det lover vi aldrig. |
+| "Ingen tegn på svindel" vises i grå, ikke grøn. | Grøn læses som "sikker", og det lover vi aldrig. |
 
 ## Retning, ikke besluttet
 
