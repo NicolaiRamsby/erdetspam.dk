@@ -17,8 +17,17 @@ Retningen hedder "den hjælpsomme nabo": rolig, venlig og til at forstå for en 
 | Farver, skriftroller og runding som CSS | `resources/css/app.css` (`@theme`) |
 | Komponenter | `resources/views/components/ui/` |
 | Designguidens egne hjælpere | `resources/views/components/guide/` og `resources/views/preview/design/` |
+| Mærket som ikon, og billedet der vises, når et link deles | `public/favicon.svg` og `resources/views/preview/share-image.blade.php` |
 
 `config/design.php` er kilden til farverne, fordi svarmailen skal bruge dem inline (via `App\Design\Palette`). `tests/Unit/Design/PaletteTest.php` fejler, hvis stylesheetet og config kommer ud af trit, eller hvis et tekstpar falder under 7:1 i kontrast.
+
+## Ikoner og delingsbillede
+
+`public/favicon.svg` er mærket som fil. `favicon.ico` og `apple-touch-icon.png` er lavet ud fra den, og `share.png` (1200 x 630 px) er et billede af den lokale side `/preview/share-image`. Ændres mærket, farverne eller skriften, laves de tre filer om med siden kørende lokalt:
+
+```bash
+bin/brand-images.sh http://localhost:8000
+```
 
 ## Svarmailen
 

@@ -11,6 +11,23 @@ En opgave herfra starter med en spec (se arbejdsgangen i `CLAUDE.md`). Når den 
 3. **Svarmailen ses efter i de mailprogrammer, målgruppen bruger.** Især Outlook på Windows, som viser mærkets cirkler som firkanter, og Gmail på telefon.
 4. **Drift ryddes op.** DMARC-post på domænet, `APP_URL` med https på serveren, Cloudflares SSL-tilstand bekræftes som "Full (strict)", Nightwatch-processen på sitet enten installeres eller slettes, API-nøglen fra opsætningen skiftes ud med en ny, og testruten på Mailguns sandbox-domæne slettes.
 
+## Bliv fundet på Google
+
+Ønsket af Nicolai 19/12-2026. Opgaverne tages én ad gangen i denne rækkefølge. Forsiden får 100 i alle fire kategorier i Lighthouse på mobil, så det er indhold og links, der mangler, ikke fart. Det tekniske grundlag (sitemap, canonical, delingsdata og ikoner) er bygget.
+
+Søgetrafik er det samme som at dele adressen. Punkterne under "Før adressen deles" skal være lukket, før punkt 3 til 7 giver besøg.
+
+1. **Lang cachetid på sidens filer.** Filerne under `/build/` gemmes kun i 4 timer. Nicolai sætter et år i sitets Nginx-opsætning i Forge; linjerne står i [specs/2026-12-19-seo-grundlag.md](specs/2026-12-19-seo-grundlag.md).
+2. **Google Search Console.** Nicolai verificerer domænet med en TXT-post i Cloudflare og indsender `https://erdetspam.dk/sitemap.xml`.
+3. **Sider om de mest almindelige svindelmails.** Én side pr. type, fx falsk mail fra PostNord, Skat, MitID og Nets: sådan ser den ud, sådan kender du den, og det skal du gøre. Ikke afklaret: hvilke typer der skal med først, og hvor eksemplerne kommer fra, når rigtige mails ikke må ligge i repoet.
+4. **Vejledninger pr. mailprogram.** Beskrevet under "Senere". Folk søger også på, hvordan man videresender en mail i sit program.
+5. **Ofte stillede spørgsmål.** En side eller et afsnit med de spørgsmål, en ikke-teknisk læser har: hvad koster det, hvem står bag, hvad sker der med min mail, og hvad gør jeg, hvis jeg allerede har klikket. Hænger sammen med privatlivsteksten.
+6. **Links til andre steder med hjælp.** Et afsnit på siden med henvisninger til fx sikkerpånettet og de steder, man spærrer kort eller anmelder svindel. Hver tjeneste og hvert nummer kontrolleres, før det kommer med. Linkene står på siden, ikke i svarmailen ([ADR 0008](adr/0008-svarmailens-form.md)). Afgør samtidig åbent punkt 2 i [decisions.md](decisions.md).
+7. **Links fra troværdige sider.** Organisationer og medier, der i forvejen rådgiver om svindel, er dem, Google og læserne stoler på. Kræver, at siden har noget at linke til (punkt 3 til 6).
+8. **Besøgstal.** Ønsket af Nicolai 19/12-2026 som Google Analytics. Google Analytics sætter cookies og kræver derfor samtykke og en plads i privatlivsteksten. Specen afgør, om det bliver Google Analytics med samtykke eller en måling uden cookies (fx Plausible eller Cloudflare Web Analytics). Search Console (punkt 2) viser allerede søgeord og klik fra Google uden noget på siden.
+
+Nye sider skrives ind i `config/seo.php`, så de kommer med i sitemappet. En test fejler, hvis det glemmes.
+
 ## Senere
 
 ### AI-vurdering af mails

@@ -9,6 +9,7 @@ Første udgave er i drift på erdetspam.dk: en mail videresendt til `tjek@erdets
 - Forside, modtagelse fra Mailgun, vurdering og svarmail hænger sammen fra ende til anden og er dækket af Pest-test.
 - Scoreren fanger alle 6 svindelmails og beskylder ingen af de 13 ægte i det private testsæt (`tests/Feature/RealMailsTest.php`, springes over hvor filen ikke findes).
 - Designet er fastlagt i [design.md](design.md) og bygget som komponenter. Forside, svarmail og testside er bygget på det.
+- Siden fortæller søgemaskiner og delingstjenester, hvad den er: sitemap, canonical, delingsdata med billede og ikoner ([specs/2026-12-19-seo-grundlag.md](specs/2026-12-19-seo-grundlag.md)).
 - Drift: site i Forge med egen systembruger og MySQL, kø-worker på databasen, Cloudflare foran, Mailgun (EU) for mail ind og ud. Begrundelsen står i [adr/0007](adr/0007-drift-forge-cloudflare-databasekoe.md).
 - Baggrund: [research/2026-12-18-eksisterende-tjenester.md](research/2026-12-18-eksisterende-tjenester.md) og [research/2026-12-18-signaltest.md](research/2026-12-18-signaltest.md).
 
@@ -21,8 +22,8 @@ touch database/database.sqlite && php artisan migrate
 php artisan serve
 ```
 
-På `/preview/test` kan en videresendt mail indsættes som tekst, så man ser hvad der findes i den, og det svar der ville blive sendt. De fem svarmails kan også ses i browseren på `/preview/mail/fraud` (også `caution`, `marketing`, `no_signs`, `unreadable`). Designguiden med farver, skrift og komponenter står på `/preview/design`. Alle tre findes kun lokalt.
+På `/preview/test` kan en videresendt mail indsættes som tekst, så man ser hvad der findes i den, og det svar der ville blive sendt. De fem svarmails kan også ses i browseren på `/preview/mail/fraud` (også `caution`, `marketing`, `no_signs`, `unreadable`). Designguiden med farver, skrift og komponenter står på `/preview/design`, og delingsbilledet på `/preview/share-image`. De findes kun lokalt.
 
 ## Hvad nu
 
-Det, der mangler, før adressen deles, og opgaverne til senere (AI-vurdering, vejledninger pr. mailprogram) står i [arbejdsliste.md](arbejdsliste.md). De åbne beslutninger står i [decisions.md](decisions.md).
+Det, der mangler, før adressen deles, opgaverne for at blive fundet på Google, og opgaverne til senere (AI-vurdering, vejledninger pr. mailprogram) står i [arbejdsliste.md](arbejdsliste.md). De åbne beslutninger står i [decisions.md](decisions.md).

@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}">
+    <x-ui.head-meta :title="$title" :description="$description" />
 
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])

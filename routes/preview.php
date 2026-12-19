@@ -55,6 +55,9 @@ Route::post('/preview/test', function (Request $request, Assessor $assessor) {
     ]);
 });
 
+// Local only: the picture shown when a link to the site is shared. docs/design.md says how it becomes public/share.png.
+Route::view('/preview/share-image', 'preview.share-image')->name('preview.share-image');
+
 // Local only: the design guide. Colours, type, components and tone of voice in one place.
 Route::get('/preview/design', function () {
     // Shared, not passed to the view: components read the error bag from shared data.
