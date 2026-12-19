@@ -63,6 +63,15 @@ Mailen følger samme udtryk, men med det et mailprogram kan vise:
 - Ingen links, og alt citeret fra den mistænkelige mail er gjort uklikbart, står i anførselstegn, er skåret til 80 tegn og har fået telefonnumre fjernet. Lange ord brydes, så mailen aldrig bliver bredere end skærmen.
 - Først i mailen står en skjult linje med det første, læseren skal gøre. Mailprogrammet viser den ved siden af emnet i indbakken.
 
+## Beskederne til driften
+
+De to mails til den, der driver tjenesten, står i samme ramme som svarmailen (`resources/views/mail/layout.blade.php`): mærket, ét hvidt kort, Arial og 18 px.
+
+- Ingen rød eller gul flade, heller ikke når noget er gået galt. De farver betyder et af de fire svar.
+- I mailen med gårsdagens tal står hvert svar med den farve og det tegn, borgeren så det med. "Vi kunne ikke finde mailen" har et spørgsmålstegn i tekstens farve.
+- Kommandoen, der sender de ventende svar, står i sin egen hvide boks med skrivemaskineskrift, fordi den skal skrives præcis, som den står.
+- Ordene laves ét sted (`App\Mail\MissedRepliesMail` og `App\Mail\DailyChecksMail`), så mailen siger det samme som HTML og som ren tekst.
+
 ## Regler
 
 

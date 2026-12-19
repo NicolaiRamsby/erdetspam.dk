@@ -1,5 +1,6 @@
 <?php
 
+use App\Alerts\MissedReplies;
 use App\Jobs\ProcessInboundMail;
 use App\Jobs\SendDailyLimitNotice;
 use App\Mail\ReplyMail;
@@ -287,6 +288,21 @@ it('takes in no more mail when the whole service is at its limit, and warns once
     'per hour' => ['erdetspam.hourly_limit'],
     'per day' => ['erdetspam.daily_limit'],
 ]);
+
+it('counts every mail refused at the service limit for the operator, and no other refusal', function () {
+    Queue::fake();
+    config(['erdetspam.hourly_limit' => 2, 'erdetspam.daily_limit_per_sender' => 1]);
+
+    // The second from Anna is her own limit; three of the four others hit the limit for the whole service.
+    $this->post('/api/mailgun/inbound', mailgunPostFrom('anna@gmail.com'))->assertOk();
+    $this->post('/api/mailgun/inbound', mailgunPostFrom('anna@gmail.com'))->assertOk();
+
+    foreach (range(1, 4) as $number) {
+        $this->post('/api/mailgun/inbound', mailgunPostFrom("person{$number}@gmail.com"))->assertOk();
+    }
+
+    expect(app(MissedReplies::class)->pending()->refused)->toBe(3);
+});
 
 it('does not count a refused mail against the other limits', function () {
     Queue::fake();

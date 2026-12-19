@@ -10,7 +10,6 @@ En opgave herfra starter med en spec (se arbejdsgangen i `CLAUDE.md`). Når den 
 2. **Svarmailen ses efter i de mailprogrammer, målgruppen bruger.** Især Outlook på Windows, som viser mærkets cirkler som firkanter, og Gmail på telefon.
 3. **Drift ryddes op.** En rute i Mailgun, der sender `kontakt@erdetspam.dk` videre til Nicolai (adressen står på `/privatliv` og `/spoergsmaal`), `LOG_STACK=daily` på serveren, DMARC-post på domænet, `APP_URL` med https på serveren, Cloudflares SSL-tilstand bekræftes som "Full (strict)", Nightwatch-processen på sitet enten installeres eller slettes, API-nøglen fra opsætningen skiftes ud med en ny, og testruten på Mailguns sandbox-domæne slettes.
 4. **Privatlivsteksten gøres færdig.** Postadresse på siden eller ej, en kopi af databehandleraftalerne, behandlingen i Deveos fortegnelse (også opslaget hos Google, se [ADR 0018](adr/0018-opslag-paa-googles-liste-over-usikre-sider.md)), og de uafklarede punkter sidst i [specen](specs/2026-12-19-privatlivstekst.md). En jurist ser på følsomme oplysninger, før en partner anbefaler tjenesten.
-5. **Besked til Nicolai, når et svar ikke blev sendt.** Foreslået under bygningen og godkendt af Nicolai 19/12-2026. Et job, der fejler, slettes efter 12 timer (`routes/console.php`), og når grænsen for hele tjenesten er nået, står det kun i loggen. I dag opdager ingen, at en borger ikke fik svar. Specen afgør, hvad der giver en besked, hvor den sendes hen, og hvor ofte. Beskeden må aldrig sige, hvem der skrev, kun hvad der gik galt.
 
 ## Bliv fundet på Google
 
@@ -53,10 +52,6 @@ Undersøgelsen skal svare på:
 3. Hvad det koster pr. samtale. Tjenesten er gratis og tjener ingen penge.
 4. Hvad der sker med samtalen. ElevenLabs bliver en ny modtager af oplysninger og skal stå i privatlivsteksten.
 5. Hvordan de faste principper holdes i en samtale: vi siger aldrig, at en mail er sikker ([ADR 0006](adr/0006-fire-udfald-og-aldrig-sikker.md)), og det, en person læser op fra en mail, er data og aldrig instruktioner ([ADR 0003](adr/0003-indsendt-mail-er-fjendtlige-data.md)).
-
-### Ugentlige tal
-
-Foreslået under bygningen og godkendt af Nicolai 19/12-2026. Hver vurdering gemmes i `Check` med udfald, score og tegn, men intet læser tallene. En kort mail om ugen til Nicolai kan vise, hvor mange mails der kom, og hvordan de fordelte sig på de fire svar. Det er også de tal, en partner vil spørge efter. Tallene kommer kun fra det, der i forvejen gemmes ([ADR 0005](adr/0005-indsendte-mails-gemmes-ikke.md)).
 
 ### Et fast sæt opdigtede mails med facit
 

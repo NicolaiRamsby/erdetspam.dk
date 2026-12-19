@@ -8,6 +8,10 @@ return [
     // Where citizens write about their data. Shown on /privatliv.
     'contact_address' => env('ERDETSPAM_CONTACT_ADDRESS', 'kontakt@erdetspam.dk'),
 
+    // Where the operator is told about missed replies and yesterday's numbers. Only ever set in
+    // .env: the repository is public. Empty means no such mails are sent.
+    'alert_address' => env('ERDETSPAM_ALERT_ADDRESS', ''),
+
     // The company that answers for the service (the data controller). Shown on /privatliv.
     'operator' => [
         'name' => 'Deveo ApS',

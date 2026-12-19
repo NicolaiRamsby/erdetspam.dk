@@ -1,11 +1,17 @@
 <?php
 
+use App\Alerts\MissedReport;
+use App\Mail\DailyChecksMail;
+use App\Mail\MissedRepliesMail;
+use App\Mail\OperatorMail;
 use App\Mail\ReplyMail;
 use App\Reply\Advice;
 use App\Reply\Assessor;
 use App\Scoring\Signals\ListedSite;
 use App\Scoring\UnsafeSites\LookupTrace;
 use App\Scoring\Verdict;
+use App\Stats\DailyChecks;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\View;
@@ -47,6 +53,29 @@ Route::get('/preview/mail/{outcome}', function (Request $request, string $outcom
         $listed ? ListedSite::SOURCE_NOTE : null,
     );
 })->name('preview.mail');
+
+// Local only: the two mails to the operator, with made-up numbers.
+Route::get('/preview/operator/{mail}', function (string $mail) {
+    $now = CarbonImmutable::now();
+
+    return match ($mail) {
+        'missed' => new MissedRepliesMail(new MissedReport(
+            replies: 3,
+            refused: 14,
+            errors: ['ConnectionException'],
+            since: $now->subMinutes(55),
+            firstFailure: $now->subMinutes(55),
+            waitingMinutes: 42,
+        )),
+        'refused' => new MissedRepliesMail(new MissedReport(refused: 14, since: $now->subMinutes(20))),
+        'daily' => new DailyChecksMail(DailyChecks::of(
+            CarbonImmutable::now(OperatorMail::TIMEZONE)->subDay()->startOfDay(),
+            ['fraud' => 5, 'caution' => 3, 'marketing' => 2, 'no_signs' => 1, 'unreadable' => 1],
+            148,
+        )),
+        default => abort(404),
+    };
+})->name('preview.operator');
 
 // Local only: paste a forwarded mail and see what we find in it and the answer we would send.
 // Nothing is stored and no mail is sent.

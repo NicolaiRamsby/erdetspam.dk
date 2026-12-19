@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Alerts\MissedReplies;
 use App\Inbound\FloodGuard;
 use App\Inbound\InboundMail;
 use App\Inbound\MailgunSignature;
@@ -29,6 +30,7 @@ final class MailgunInboundController extends Controller
         MailgunSignature $signature,
         SenderGate $gate,
         FloodGuard $guard,
+        MissedReplies $missed,
         Cache $cache,
     ): Response {
         if (! $signature->isConfigured()) {
@@ -62,7 +64,7 @@ final class MailgunInboundController extends Controller
         if ($decision === FloodGuard::ALLOWED) {
             ProcessInboundMail::dispatch($mail);
         } else {
-            $this->refuse($decision, $mail, $guard);
+            $this->refuse($decision, $mail, $guard, $missed);
         }
 
         // Remembered only after the work is safely queued, so a retry after a failure here is still accepted.
@@ -71,7 +73,7 @@ final class MailgunInboundController extends Controller
         return response('OK', 200);
     }
 
-    private function refuse(string $reason, InboundMail $mail, FloodGuard $guard): void
+    private function refuse(string $reason, InboundMail $mail, FloodGuard $guard, MissedReplies $missed): void
     {
         // Never log who wrote: only why we stayed silent.
         Log::info('Inbound mail not answered', ['reason' => $reason]);
@@ -80,8 +82,13 @@ final class MailgunInboundController extends Controller
             SendDailyLimitNotice::dispatch($mail->fromEmail, $mail->header('Message-Id'), $guard->perSender());
         }
 
-        if ($reason === FloodGuard::SERVICE_LIMITED && $guard->owesWarning()) {
-            Log::warning('Inbound mail refused: the limit for the whole service is reached');
+        if ($reason === FloodGuard::SERVICE_LIMITED) {
+            // The only refusal that is not the sender's own doing, so the operator is told how many.
+            $missed->refused();
+
+            if ($guard->owesWarning()) {
+                Log::warning('Inbound mail refused: the limit for the whole service is reached');
+            }
         }
     }
 }

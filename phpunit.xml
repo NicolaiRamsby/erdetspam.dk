@@ -26,6 +26,7 @@
         <env name="DB_CONNECTION" value="sqlite"/>
         <env name="ERDETSPAM_AI_MODE" value="off"/>
         <env name="OPENAI_API_KEY" value=""/>
+        <env name="ERDETSPAM_ALERT_ADDRESS" value=""/>
         <env name="ERDETSPAM_UNSAFE_SITES" value="off"/>
         <env name="GOOGLE_WEB_RISK_KEY" value=""/>
         <env name="DB_DATABASE" value=":memory:"/>

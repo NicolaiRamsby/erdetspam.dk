@@ -22,6 +22,7 @@
 | [0016](0016-sprogmodellen-kan-kun-skaerpe.md) | Sprogmodellen er et lag ovenpå, der kun kan skærpe | Gælder |
 | [0017](0017-faste-saetninger-med-huller.md) | Modellen udfylder huller i faste sætninger | Gælder |
 | [0018](0018-opslag-paa-googles-liste-over-usikre-sider.md) | Opslag på Googles liste over usikre sider, med kilden i svaret | Gælder |
+| [0019](0019-beskeder-om-drift-som-mail.md) | Beskeder om driften kommer som mail, samlet i timen og én gang om dagen | Gælder |
 
 ## Sådan skrives en ny
 

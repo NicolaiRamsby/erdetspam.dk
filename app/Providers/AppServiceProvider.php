@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Alerts\MissedReplies;
 use App\Inbound\FloodGuard;
 use App\Inbound\ForwardedMailParser;
 use App\Inbound\MailgunSignature;
@@ -30,6 +31,8 @@ use App\Scoring\UnsafeSites\WebRiskLookup;
 use Illuminate\Cache\RateLimiter;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\Client\Factory as Http;
+use Illuminate\Queue\Events\JobFailed;
+use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -134,6 +137,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        //
+        // Fires once a job has used up all its tries: the moment a citizen is left without an answer.
+        Queue::failing(function (JobFailed $event): void {
+            $this->app->make(MissedReplies::class)->failed($event->job->resolveName(), $event->exception);
+        });
     }
 }
