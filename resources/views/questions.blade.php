@@ -26,7 +26,8 @@
         </x-ui.question>
 
         <x-ui.question title="Hvordan videresender jeg en mail?">
-            Åbn mailen, tryk på "Videresend", skriv {{ $inboxAddress }} som modtager, og tryk "Send".
+            Åbn mailen, tryk på "Videresend", skriv {{ $inboxAddress }} som modtager, og tryk på "Send".
+            <x-ui.link :href="route('forward')">Se, hvordan du gør i dit mailprogram</x-ui.link>.
         </x-ui.question>
 
         <x-ui.question title="Hvor hurtigt får jeg svar?">

@@ -27,6 +27,7 @@
             </x-ui.step>
             <x-ui.step number="2" title='Tryk på "Videresend"'>
                 Skriv {{ $inboxAddress }} som modtager, og tryk på "Send".
+                <x-ui.link :href="route('forward')">Se, hvordan du gør i dit mailprogram</x-ui.link>.
             </x-ui.step>
             <x-ui.step number="3" title="Du får svar på mail">
                 Vi skriver, hvad vi har fundet, og hvad du skal gøre nu.

@@ -16,6 +16,7 @@
 | [0010](0010-ingen-cookies-paa-offentlige-sider.md) | Ingen cookies på offentlige sider | Gælder |
 | [0011](0011-numre-og-hjaelp-staar-paa-siden.md) | Numre og hjælp står på siden, ikke i svarmailen | Gælder |
 | [0012](0012-eksemplerne-skriver-vi-selv.md) | Eksemplerne på svindelmails skriver vi selv | Gælder |
+| [0013](0013-vejledninger-efter-producentens-egen-hjaelp.md) | Vejledninger skrives efter producentens egen hjælp, uden skærmbilleder | Gælder |
 
 ## Sådan skrives en ny
 

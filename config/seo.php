@@ -8,6 +8,11 @@ return [
     // and tests/Feature/SeoTest.php fails when a public page is missing from it.
     'pages' => [
         'home',
+        'forward',
+        'forward.gmail',
+        'forward.outlook',
+        'forward.iphone',
+        'forward.mac',
         'scams',
         'scams.package',
         'scams.tax',

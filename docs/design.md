@@ -31,7 +31,7 @@ bin/brand-images.sh http://localhost:8000
 
 ## Sider med indhold
 
-Siderne under `/svindelmails`, `/hjaelp` og `/spoergsmaal` er bygget af disse komponenter. De står alle i designguiden.
+Siderne under `/svindelmails`, `/hjaelp`, `/spoergsmaal` og `/videresend` er bygget af disse komponenter. De står alle i designguiden.
 
 | Komponent | Bruges til |
 |---|---|
@@ -42,6 +42,7 @@ Siderne under `/svindelmails`, `/hjaelp` og `/spoergsmaal` er bygget af disse ko
 | `ui/phone` | Et nummer, man kan trykke på, med åbningstid og link til stedet, nummeret er hentet fra. Nummeret læses fra `config/help.php` og skrives aldrig i en side ([ADR 0011](adr/0011-numre-og-hjaelp-staar-paa-siden.md)). |
 | `ui/question` | Et spørgsmål med svaret synligt. Intet foldes ud. |
 | `scam/page` | Skelettet for en side om én type svindelmail: eksempel, tegnene, hvad man gør, hvad afsenderen selv siger, og hvem man ringer til, hvis man har trykket. |
+| `forward/page` | Skelettet for en side om at videresende i ét mailprogram: adressen, nummererede trin for hver enhed, kontroldatoen og vejen tilbage til oversigten. Et trin uden forklaring er kun en overskrift. |
 
 En knap med et telefonnummer er hvid med grøn kant, så reglen om højst én grøn knap pr. skærmbillede holder, også når to numre står ved siden af hinanden.
 

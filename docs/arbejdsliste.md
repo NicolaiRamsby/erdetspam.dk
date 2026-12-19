@@ -17,10 +17,9 @@ En opgave herfra starter med en spec (se arbejdsgangen i `CLAUDE.md`). Når den 
 
 Søgetrafik er det samme som at dele adressen. Punkterne under "Før adressen deles" skal være lukket, før opgaverne her giver besøg.
 
-1. **Vejledninger pr. mailprogram.** Beskrevet under "Senere". Folk søger også på, hvordan man videresender en mail i sit program.
-2. **Links fra troværdige sider.** Organisationer og medier, der i forvejen rådgiver om svindel, er dem, Google og læserne stoler på. Siderne under `/svindelmails` og `/hjaelp` er det, de kan linke til.
-3. **Besøgstal.** Ønsket af Nicolai 19/12-2026 som Google Analytics. Google Analytics sætter cookies og kræver derfor samtykke og en plads i privatlivsteksten. Specen afgør, om det bliver Google Analytics med samtykke eller en måling uden cookies (fx Plausible eller Cloudflare Web Analytics). Search Console viser allerede søgeord og klik fra Google uden noget på siden.
-4. **Google Business Profile.** Ønsket af Nicolai 19/12-2026 som opgave til senere. Profilen er lavet til virksomheder med en adresse eller et område, de betjener, og Google bekræfter den typisk med brev eller video. Afklar først, om en ren onlinetjeneste uden adresse kan godkendes.
+1. **Links fra troværdige sider.** Organisationer og medier, der i forvejen rådgiver om svindel, er dem, Google og læserne stoler på. Siderne under `/svindelmails` og `/hjaelp` er det, de kan linke til.
+2. **Besøgstal.** Ønsket af Nicolai 19/12-2026 som Google Analytics. Google Analytics sætter cookies og kræver derfor samtykke og en plads i privatlivsteksten. Specen afgør, om det bliver Google Analytics med samtykke eller en måling uden cookies (fx Plausible eller Cloudflare Web Analytics). Search Console viser allerede søgeord og klik fra Google uden noget på siden.
+3. **Google Business Profile.** Ønsket af Nicolai 19/12-2026 som opgave til senere. Profilen er lavet til virksomheder med en adresse eller et område, de betjener, og Google bekræfter den typisk med brev eller video. Afklar først, om en ren onlinetjeneste uden adresse kan godkendes.
 
 Nye sider skrives ind i `config/seo.php`, så de kommer med i sitemappet. En test fejler, hvis det glemmes.
 
@@ -29,6 +28,7 @@ Nye sider skrives ind i `config/seo.php`, så de kommer med i sitemappet. En tes
 Opgaverne her slettes ikke, når de er gjort. Datoen rykkes frem.
 
 - **Numrene på `/hjaelp` kontrolleres hver tredje måned.** Næste gang i marts 2027. Hvert nummer og hver åbningstid i `config/help.php` læses på kildens egen side, `checked_on` sættes til dagens dato, og researchen rettes, hvis noget har ændret sig ([ADR 0011](adr/0011-numre-og-hjaelp-staar-paa-siden.md)). Linkene til kilderne på siderne under `/svindelmails` åbnes ved samme lejlighed.
+- **Vejledningerne under `/videresend` kontrolleres hvert år i oktober.** Næste gang i oktober 2027, når Apple har udsendt årets nye udgave til iPhone og iPad. Hvert trin læses på producentens egen hjælpeside (kilderne står i `config/guides.php`), `checked_on` sættes til dagens dato, og researchen rettes, hvis noget har ændret sig ([ADR 0013](adr/0013-vejledninger-efter-producentens-egen-hjaelp.md)).
 - **Linket til Mit digitale selvforsvar kontrolleres i januar 2027.** Appen skifter fra Forbrugerrådet Tænk og TrygFonden til Styrelsen for Samfundssikkerhed ved årsskiftet, og siden kan flytte.
 
 ## Senere
@@ -58,12 +58,6 @@ Det skal specen afgøre:
 6. Hvad det koster pr. mail, og hvor loftet ligger.
 7. Hvordan det afprøves: det private testsæt med rigtige mails skal give mindst samme resultat som de faste tegn alene.
 
-### Vejledninger pr. mailprogram
-
-Et sted på siden skal der stå, hvordan man videresender en mail i sit eget mailprogram, trin for trin: Outlook, Gmail, Apple Mail og de øvrige, målgruppen bruger. I dag står der kun de tre generelle trin på forsiden og i svaret "Vi kunne ikke finde mailen".
-
-Ikke afklaret: hvilke programmer der skal med (også mobilapps og webmail som Yousee og Stofa), og om vejledningerne er tekst alene eller med billeder. De samme programmer skal afprøves mod parseren, se punkt 1 under "Før adressen deles".
-
 ### Et rigtigt logo
 
 Ønsket af Nicolai 19/12-2026. Mærket er i dag et ikon fra Tabler (konvolut med spørgsmålstegn) i en grøn cirkel ved siden af navnet. Det skal erstattes af et logo, der er tjenestens eget.
@@ -83,6 +77,18 @@ Det skal specen afgøre:
 3. Om mailen skal afvises, allerede når Mailgun afleverer den, i stedet for i køen. En afvisning dér må ikke få Mailgun til at prøve igen.
 4. Om den, der rammer grænsen, får besked. I dag får de intet svar.
 5. Hvad der tælles på. En tæller pr. domæne skal passe med det, `/privatliv` lover: en kode, der ikke kan føres tilbage til nogen, og som er væk efter et døgn.
+
+### Hjælp over telefon med en stemmeagent
+
+Ønsket af Nicolai 19/12-2026 som noget, der skal undersøges: kan man bygge en stemmeagent i ElevenLabs, der hjælper dem, der ikke er gode til at bruge en computer? Ikke undersøgt, ikke specificeret og ikke bygget.
+
+Undersøgelsen skal svare på:
+
+1. Hvad agenten skal kunne: guide en person gennem at videresende mailen, eller selv vurdere en mail, personen læser op.
+2. Hvordan man kommer i kontakt med den: et telefonnummer eller en knap på siden.
+3. Hvad det koster pr. samtale. Tjenesten er gratis og tjener ingen penge.
+4. Hvad der sker med samtalen. ElevenLabs bliver en ny modtager af oplysninger og skal stå i privatlivsteksten.
+5. Hvordan de faste principper holdes i en samtale: vi siger aldrig, at en mail er sikker ([ADR 0006](adr/0006-fire-udfald-og-aldrig-sikker.md)), og det, en person læser op fra en mail, er data og aldrig instruktioner ([ADR 0003](adr/0003-indsendt-mail-er-fjendtlige-data.md)).
 
 ### Uden plan endnu
 

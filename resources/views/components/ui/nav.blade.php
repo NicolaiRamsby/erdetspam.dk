@@ -4,7 +4,7 @@
     // The same four links at the top and at the foot of every page. Words only: a menu
     // behind an icon is easy to miss.
     $items = [
-        ['route' => 'home', 'label' => 'Tjek en mail', 'active' => ['home']],
+        ['route' => 'home', 'label' => 'Tjek en mail', 'active' => ['home', 'forward', 'forward.*']],
         ['route' => 'scams', 'label' => 'Svindelmails', 'active' => ['scams', 'scams.*']],
         ['route' => 'help', 'label' => 'Har du klikket?', 'active' => ['help']],
         ['route' => 'questions', 'label' => 'Spørgsmål', 'active' => ['questions']],

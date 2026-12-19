@@ -29,6 +29,7 @@ Kun det, Nicolai har besluttet, står under "Besluttet". Alt andet står åbent,
 | 19/12-2026 | Numre og links til hjælp står på siden `/hjaelp`, ikke i svarmailen. Hvert nummer står ét sted i koden med kilde og kontroldato og kontrolleres hver tredje måned. [ADR 0011](adr/0011-numre-og-hjaelp-staar-paa-siden.md) |
 | 19/12-2026 | Eksemplerne på svindelmails skriver vi selv: ingen rigtige mails, ingen logoer, intet der kan trykkes på, og adresser der ender på `.example`. [ADR 0012](adr/0012-eksemplerne-skriver-vi-selv.md) |
 | 19/12-2026 | AI-vurdering skal bygges senere, som et ekstra lag eller en kontakt Nicolai styrer (faste tegn, AI eller begge dele). Formen er ikke valgt, se [arbejdslisten](arbejdsliste.md). |
+| 19/12-2026 | Vejledninger i at videresende står under `/videresend` for Gmail, Outlook, Mail på iPhone og iPad og Mail på Mac. De er tekst uden skærmbilleder, skrevet efter producentens egen hjælp, med kilde og kontroldato i `config/guides.php`, og kontrolleres hvert år i oktober. [ADR 0013](adr/0013-vejledninger-efter-producentens-egen-hjaelp.md) |
 
 ## Valgt under bygningen
 
@@ -48,6 +49,9 @@ Claudes valg i første udgave. De gælder, indtil Nicolai ændrer dem.
 | Tegnene i de opdigtede eksempler er markeret med rød, og de samme røde tal går igen i forklaringen under eksemplet. | Rød betyder svindel i svarene, og eksemplet viser en svindelmail. Det er den eneste brug af en svarfarve uden for et svar. |
 | Siderne om svindelmails skriver kun det om en afsender, som afsenderen selv eller en myndighed skriver, med link til stedet. Ingen tal og ingen "de fleste". | Et forkert "det gør de aldrig" kan få nogen til at stole på en falsk mail eller mistro en ægte. |
 | Siden om afpresningsmails har sine egne tre trin (betal ikke, svar ikke, slet mailen) i stedet for "videresend den til os". | Svaret er det samme hver gang, og læseren skal ikke vente på en vurdering. |
+| Vejledningerne under `/videresend` er bygget uden det, producenterne ikke selv skriver: hvor svarpilen sidder på en iPhone, hvad der står ved pilen og på send-knappen på en iPad, og hvor "Videresend" sidder i Outlook på computeren. Afsnittet om Outlook-appen gælder telefonen, fordi Microsofts side kun beskriver den dér. | En forkert placering sender læseren på jagt efter en knap, der ikke er der. Oplysningerne kommer med, når de er set i programmerne. [ADR 0013](adr/0013-vejledninger-efter-producentens-egen-hjaelp.md) |
+| Første trin i vejledningerne siger "Tryk ikke på links eller filer i den", ikke specens "Tryk ikke på noget i den". Pilene hedder "den buede pil". | Næste trin beder læseren trykke på en knap i mailen, og "pilen" alene kan forveksles med en anden pil på skærmen. |
+| Oversigten på `/videresend` siger, at den, der læser mail i appen Mail på en iPhone eller iPad, skal vælge den, også med en adresse hos Gmail eller Hotmail. Om programmet Mail i Windows står der, at Microsoft har lukket det og henviser til Outlook. | Læseren kender sin adresse bedre end sit program, og Microsoft skriver ikke, at Mail har skiftet navn. |
 
 ## Retning, ikke besluttet
 

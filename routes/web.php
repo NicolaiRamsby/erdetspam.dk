@@ -16,6 +16,15 @@ foreach (config('scams.types') as $name => $type) {
     Route::view('/svindelmails/'.$type['slug'], 'scams.'.$name)->name('scams.'.$name);
 }
 
+Route::view('/videresend', 'forward.index', [
+    'inboxAddress' => config('erdetspam.inbox_address'),
+    'programs' => config('guides.programs'),
+])->name('forward');
+
+foreach (config('guides.programs') as $name => $program) {
+    Route::view('/videresend/'.$program['slug'], 'forward.'.$name)->name('forward.'.$name);
+}
+
 Route::view('/hjaelp', 'help', ['checkedOn' => config('help.checked_on'), 'links' => config('help.links')])->name('help');
 
 Route::view('/spoergsmaal', 'questions', [
