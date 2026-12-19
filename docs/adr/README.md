@@ -1,0 +1,21 @@
+# Beslutninger med begrundelse (ADR)
+
+Én fil pr. beslutning, der havde et reelt alternativ: hvad vi stod med, hvad vi valgte, hvorfor, og hvad det koster os. Oversigten over alt, der er besluttet og står åbent, er [decisions.md](../decisions.md).
+
+| Nr. | Beslutning | Status |
+|---|---|---|
+| [0001](0001-faste-tegn-foerst-ai-senere.md) | Faste tegn vurderer først, AI kommer senere | Gælder |
+| [0002](0002-mailgun-eu-frem-for-egen-mailserver.md) | Mailgun (EU) frem for egen mailserver | Gælder |
+| [0003](0003-indsendt-mail-er-fjendtlige-data.md) | En indsendt mail er fjendtlige data | Gælder |
+| [0004](0004-svar-kun-til-bekraeftet-afsender.md) | Vi svarer kun en bekræftet afsender | Gælder |
+| [0005](0005-indsendte-mails-gemmes-ikke.md) | Indsendte mails gemmes ikke | Gælder |
+| [0006](0006-fire-udfald-og-aldrig-sikker.md) | Fire udfald, og aldrig "sikker" | Gælder |
+| [0007](0007-drift-forge-cloudflare-databasekoe.md) | Drift: Forge, Cloudflare og kø i databasen | Gælder |
+| [0008](0008-svarmailens-form.md) | Svarmailens form | Gælder |
+
+## Sådan skrives en ny
+
+- Næste ledige nummer, filnavn `NNNN-kort-emne.md`, og en linje i tabellen ovenfor og i [decisions.md](../decisions.md).
+- Afsnit: Kontekst, Beslutning, Hvorfor, Konsekvenser. Øverst dato, og om Nicolai har besluttet det, eller om det er valgt under bygningen og gælder, indtil han ændrer det.
+- En beslutning rettes ikke bagud. Ændres den, skrives en ny ADR, og den gamle får status "Erstattet af NNNN".
+- Repoet er offentligt: ingen nøgler, servernavne, rigtige mails eller vurderinger af partnere.

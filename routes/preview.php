@@ -13,25 +13,24 @@ use Illuminate\Support\ViewErrorBag;
 // Local only: shows each reply mail in the browser with made-up content, for working on wording and design.
 Route::get('/preview/mail/{outcome}', function (string $outcome) {
     if ($outcome === 'unreadable') {
-        return new ReplyMail(Advice::unreadable((string) config('erdetspam.inbox_address')), 'Hjælp mig', null);
+        return new ReplyMail(Advice::unreadable((string) config('erdetspam.inbox_address')), null);
     }
 
     $verdict = Verdict::tryFrom($outcome) ?? abort(404);
 
     $reasons = match ($verdict) {
         Verdict::Fraud => [
-            'Afsenderen kalder sig "PostNord", men mailen kommer fra adressen levering@pakke-besked.example. Den adresse tilhører ikke PostNord.',
-            'Mailen presser dig til at handle hurtigt (den skriver "inden for 24 timer") og beder samtidig om penge eller oplysninger (den skriver "betal"). Det gør svindlere, fordi du ikke skal nå at tænke dig om.',
+            'Afsenderen kalder sig PostNord, men adressen tilhører ikke PostNord.',
+            'Mailen presser dig til at handle hurtigt og beder samtidig om penge eller oplysninger.',
         ],
         Verdict::Caution => [
-            'Mailen presser dig til at handle hurtigt (den skriver "hurtigst muligt") og beder samtidig om penge eller oplysninger (den skriver "faktura"). Det gør svindlere, fordi du ikke skal nå at tænke dig om.',
+            'Mailen presser dig til at handle hurtigt og beder samtidig om penge eller oplysninger.',
         ],
         default => [],
     };
 
     return new ReplyMail(
         Advice::forVerdict($verdict),
-        'Fwd: Din pakke venter på dig',
         null,
         $reasons,
         'Din pakke venter på dig',

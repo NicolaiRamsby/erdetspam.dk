@@ -57,9 +57,6 @@
             <x-ui.fact icon="search" title="Vi læser kun teksten">
                 Vi klikker ikke på links og åbner ikke vedhæftede filer.
             </x-ui.fact>
-            <x-ui.fact icon="mail-forward" title="Mailen skal videresendes">
-                Vi kan ikke læse billeder eller skærmbilleder endnu.
-            </x-ui.fact>
         </ul>
     </x-ui.section>
 </x-ui.layout>

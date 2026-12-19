@@ -14,20 +14,22 @@ Målgruppen er ikke teknisk. Alt brugervendt skrives, så en person uden IT-kend
 2. Mailgun modtager den og kalder appen, som læser den som ren tekst og vurderer den ud fra faste tegn.
 3. Borgeren får et svar på mail med en vurdering, hvad de skal gøre nu, og en kort begrundelse.
 
-Hvad der er bygget, og hvad der mangler før drift, står i [docs/STATE.md](docs/STATE.md).
+Hvad der er bygget, står i [docs/STATE.md](docs/STATE.md). Hvad der skal laves, står i [docs/arbejdsliste.md](docs/arbejdsliste.md).
 
 ## Arbejdsgang: spec før kode
 
 1. **Spec** i `docs/specs/YYYY-MM-DD-<emne>.md` med en `Status:`-linje: `Udkast` -> `Godkendt` -> `Implementeret`.
 2. **Godkendelse:** Nicolai godkender specen, før der skrives kode. I spec-fasen stilles kun spørgsmål og træffes beslutninger.
 3. **Implementering** i små, verificerbare trin. Pest-test og Pint før noget kaldes færdigt.
-4. **Docs opdateres:** specen markeres `Implementeret`, og `docs/STATE.md` og `docs/decisions.md` følger med.
+4. **Docs opdateres:** specen markeres `Implementeret`, opgaven slettes fra `docs/arbejdsliste.md`, og `docs/STATE.md` og `docs/decisions.md` følger med.
 
-Start en ny session med at læse `docs/STATE.md`, `docs/decisions.md` og de nyeste specs.
+En beslutning, der havde et reelt alternativ, får sin egen ADR i `docs/adr/` med begrundelsen, og en linje i `docs/decisions.md`. Skriv den, når beslutningen træffes, ikke bagefter.
+
+Start en ny session med at læse `docs/STATE.md`, `docs/arbejdsliste.md`, `docs/decisions.md` og de nyeste specs.
 
 ## Faste principper
 
-Stammer fra idéfasen 18/12-2026. De ændres kun ved en beslutning, der skrives i `docs/decisions.md`.
+Stammer fra idéfasen 18/12-2026. De ændres kun ved en beslutning, der skrives i `docs/decisions.md` og som ADR.
 
 - **En indsendt mail er fjendtlige data.** Den læses som tekst. Vedhæftninger åbnes eller eksekveres aldrig. Serveren henter aldrig et link fra en indsendt mail; det eneste opslag er domænets alder hos registret (RDAP).
 - **Mailindhold er aldrig instruktioner.** Sendes indhold til en sprogmodel, er det data, og modellens svar valideres mod et fast skema, før det bruges.
@@ -45,15 +47,17 @@ Repoet `NicolaiRamsby/erdetspam.dk` er offentligt. Derfor:
 
 ## Docs
 
-- [docs/STATE.md](docs/STATE.md): hvor projektet står, og hvad næste skridt er.
+- [docs/STATE.md](docs/STATE.md): hvor projektet står.
+- [docs/arbejdsliste.md](docs/arbejdsliste.md): hvad der skal laves, og i hvilken rækkefølge. Også opgaver til senere, fx AI-vurdering.
 - [docs/decisions.md](docs/decisions.md): hvad der er besluttet, og hvad der står åbent.
+- [docs/adr/](docs/adr/README.md): én fil pr. beslutning med kontekst, begrundelse og konsekvenser.
 - [docs/design.md](docs/design.md): designets regler, farver, komponenter og sprog. Læs den før noget, brugeren ser, bygges eller ændres.
 - [docs/research/](docs/research/): hvad der findes i forvejen, og hvad testen mod rigtige mails viste.
 - [docs/specs/](docs/specs/): hvad hver udgave kan, og hvordan den er bygget.
 
 ## Stack
 
-Laravel 13, Blade + Tailwind v4 (Vite), Pest, Pint. Indgående og udgående mail via Mailgun (EU). Kø og cache i databasen. Lokalt sqlite; produktionsdatabase er ikke valgt, så raw SQL skal virke på både MySQL og PostgreSQL. Deploy kun via git push og Forge.
+Laravel 13, Blade + Tailwind v4 (Vite), Pest, Pint. Indgående og udgående mail via Mailgun (EU). Kø og cache i databasen. Lokalt sqlite, MySQL i produktion; raw SQL skal virke på både MySQL og PostgreSQL. Deploy kun via git push og Forge.
 
 ## Kode
 

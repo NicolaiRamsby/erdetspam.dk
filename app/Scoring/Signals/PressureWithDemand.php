@@ -48,7 +48,7 @@ final class PressureWithDemand implements Signal
             return null;
         }
 
-        return "Mailen presser dig til at handle hurtigt (den skriver \"{$pressure}\") og beder samtidig om penge eller oplysninger (den skriver \"{$demand}\"). Det gør svindlere, fordi du ikke skal nå at tænke dig om.";
+        return 'Mailen presser dig til at handle hurtigt og beder samtidig om penge eller oplysninger.';
     }
 
     /** @param list<string> $patterns */

@@ -23,11 +23,13 @@ return [
     /*
      * One tone per answer. Colour never stands alone: every tone has an icon and words.
      * "No signs" is deliberately not green, because green reads as "safe" and we never promise that.
+     * 'glyph' stands in for the icon in the reply mail, which carries no images. All four are
+     * plain Arial characters, so no mail program swaps them for an emoji.
      */
     'tones' => [
-        'fraud' => ['token' => 'fraud', 'label' => 'Det ligner svindel', 'icon' => 'alert-octagon', 'ink' => '#8C1D18', 'wash' => '#FDECEA'],
-        'caution' => ['token' => 'caution', 'label' => 'Vær forsigtig', 'icon' => 'alert-triangle', 'ink' => '#6B3F00', 'wash' => '#FFF1D6'],
-        'marketing' => ['token' => 'marketing', 'label' => 'Det ligner reklame', 'icon' => 'speakerphone', 'ink' => '#1D4770', 'wash' => '#E2ECF7'],
-        'no_signs' => ['token' => 'nosigns', 'label' => 'Ingen tegn fundet', 'icon' => 'search', 'ink' => '#3A4743', 'wash' => '#E6ECE9'],
+        'fraud' => ['token' => 'fraud', 'label' => 'Det ligner svindel', 'icon' => 'alert-octagon', 'glyph' => '×', 'ink' => '#8C1D18', 'wash' => '#FDECEA'],
+        'caution' => ['token' => 'caution', 'label' => 'Vær forsigtig', 'icon' => 'alert-triangle', 'glyph' => '!', 'ink' => '#6B3F00', 'wash' => '#FFF1D6'],
+        'marketing' => ['token' => 'marketing', 'label' => 'Det ligner reklame', 'icon' => 'speakerphone', 'glyph' => 'i', 'ink' => '#1D4770', 'wash' => '#E2ECF7'],
+        'no_signs' => ['token' => 'nosigns', 'label' => 'Ingen tegn fundet', 'icon' => 'search', 'glyph' => '–', 'ink' => '#3A4743', 'wash' => '#E6ECE9'],
     ],
 ];

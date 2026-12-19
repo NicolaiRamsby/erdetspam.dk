@@ -1,6 +1,6 @@
 # Første udgave: fra videresendt mail til svar
 
-Status: Implementeret (ikke i drift: Mailgun, DNS og hosting mangler)
+Status: Implementeret
 
 ## Hvad den kan
 
@@ -43,9 +43,9 @@ Et nyt tegn er en klasse, der implementerer `Scoring\Signals\Signal`, og en linj
 
 ## Svarmailen
 
-- Skrevet til en læser uden IT-kendskab: stor skrift, mørk tekst på hvidt kort, udfaldet øverst som mærkat (se [design.md](../design.md)), derefter "Det skal du gøre nu" som nummererede trin, så begrundelsen.
+- Skrevet til en læser uden IT-kendskab: mørk tekst på hvidt kort i 18 px, udfaldet øverst som mærkat med farve, tegn og ord (se [design.md](../design.md)), derefter "Det skal du gøre nu" som nummererede trin, så hvad man gør, hvis man allerede har klikket, og til sidst hvilken mail det handler om, og begrundelsen.
 - Ingen links. Alt, der citeres fra den mistænkelige mail (emne, afsender, domæner), gøres uklikbart, før det sættes ind.
-- Sendes som svar i samme tråd (`Re:` + `In-Reply-To`) og er mærket som automatisk svar.
+- Emnet er "Svar fra erdetspam.dk:" plus vurderingen, aldrig emnet fra den mistænkelige mail. Mailen er stadig et svar i sine headers (`In-Reply-To` og `References`) og er mærket som automatisk svar. Begrundelsen står i [ADR 0008](../adr/0008-svarmailens-form.md).
 - Lokalt kan alle fem svar ses på `/preview/mail/{fraud|caution|marketing|no_signs|unreadable}`.
 
 ## Ikke med

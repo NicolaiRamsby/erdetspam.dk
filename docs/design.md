@@ -24,8 +24,13 @@ Retningen hedder "den hjælpsomme nabo": rolig, venlig og til at forstå for en 
 
 Mailen følger samme udtryk, men med det et mailprogram kan vise:
 
-- Ingen billeder, ingen ikoner og ingen hentet skrift. Så henter læserens mailprogram intet udefra, og mailen ser ens ud overalt. Skriften er Arial.
-- Svaret står som mærkat med farve og ord. Ordet er det samme som på siden, og en test fejler, hvis de to kommer ud af trit.
+- Ingen billeder og ingen hentet skrift. Så henter læserens mailprogram intet udefra, og mailen ser ens ud overalt. Skriften er Arial.
+- Ikoner er ét tegn i en farvet cirkel: mærket er et spørgsmålstegn i grøn, trinnene er tal, og hvert svar har sit tegn (`glyph` i `config/design.php`): × for svindel, ! for vær forsigtig, i for reklame og en streg for ingen tegn fundet.
+- Svaret står som mærkat med farve, tegn og ord. Ordet er det samme som på siden, og en test fejler, hvis de to kommer ud af trit.
+- Brødtekst er 18 px, og kun svaret er større (26 px). Et mailprogram viser mailen i et smallere felt end en side, så 20 px virker råbende dér.
+- Rækkefølgen er svar, "Det skal du gøre nu", "har du allerede klikket", og først derefter hvilken mail og hvorfor. Det, læseren skal gøre, står på første skærm på en telefon.
+- Kort: et trin er én kort sætning, en begrundelse er én sætning uden citater fra mailen, og fodnoten er én linje. Én begrundelse står som en sætning, flere som punkter.
+- Boksen "har du allerede klikket" har svarets egen lyse farve (rød eller gul), aldrig grøn. Grøn læses som "alt er godt".
 - Ingen links, og alt citeret fra den mistænkelige mail er gjort uklikbart.
 
 ## Regler

@@ -51,7 +51,7 @@ final class BrandMismatch implements Signal
 
         foreach (self::BRANDS as $brand => $rule) {
             if (preg_match($rule['pattern'], $name) === 1 && ! in_array($sender, $rule['domains'], true)) {
-                return "Afsenderen kalder sig \"{$mail->fromName}\", men mailen kommer fra adressen {$mail->fromEmail}. Den adresse tilhører ikke {$brand}.";
+                return "Afsenderen kalder sig {$brand}, men adressen tilhører ikke {$brand}.";
             }
         }
 

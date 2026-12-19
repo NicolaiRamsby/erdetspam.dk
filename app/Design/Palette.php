@@ -16,7 +16,7 @@ final class Palette
     }
 
     /**
-     * @return array{ink: string, wash: string, label: string, icon: string}
+     * @return array{ink: string, wash: string, label: string, icon: string, glyph: string}
      */
     public static function tone(string $outcome): array
     {

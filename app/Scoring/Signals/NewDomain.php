@@ -49,7 +49,7 @@ final class NewDomain implements Signal
             if ($days <= self::MAX_AGE_DAYS) {
                 $age = $days <= 1 ? 'inden for det seneste døgn' : "for kun {$days} dage siden";
 
-                return "Hjemmesiden {$domain}, som mailen bruger, blev oprettet {$age}. Svindlere opretter ofte en ny hjemmeside til hver svindelmail.";
+                return "Hjemmesiden {$domain}, som mailen bruger, blev først oprettet {$age}.";
             }
         }
 

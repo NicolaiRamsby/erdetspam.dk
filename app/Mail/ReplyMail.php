@@ -12,8 +12,8 @@ use Illuminate\Mail\Mailables\Envelope;
 use Symfony\Component\Mime\Email;
 
 /**
- * The answer to the citizen. Sent as a reply to the mail they sent us, so it lands
- * next to it in their mail program.
+ * The answer to the citizen. It has its own subject with the answer in it, not "Re:" plus the
+ * subject of the suspicious mail: that looked as if the scammer had written back.
  */
 final class ReplyMail extends Mailable
 {
@@ -29,7 +29,6 @@ final class ReplyMail extends Mailable
      */
     public function __construct(
         public Advice $advice,
-        private readonly string $inboundSubject,
         private readonly ?string $inboundMessageId,
         array $reasons = [],
         ?string $aboutSubject = null,
@@ -43,9 +42,10 @@ final class ReplyMail extends Mailable
 
     public function envelope(): Envelope
     {
-        $subject = $this->inboundSubject === '' ? $this->advice->headline : 'Re: '.$this->inboundSubject;
-
-        return new Envelope(subject: $subject, using: [$this->markAsAutomaticReply(...)]);
+        return new Envelope(
+            subject: 'Svar fra erdetspam.dk: '.$this->advice->headline,
+            using: [$this->markAsAutomaticReply(...)],
+        );
     }
 
     public function content(): Content
@@ -59,6 +59,7 @@ final class ReplyMail extends Mailable
         $headers->addTextHeader('Auto-Submitted', 'auto-replied');
         $headers->addTextHeader('X-Auto-Response-Suppress', 'All');
 
+        // Still a reply in the headers: spam filters trust an answer to a mail the reader sent.
         $messageId = trim((string) $this->inboundMessageId, " \t<>");
 
         if (preg_match('/^[^\s<>@]+@[^\s<>@]+$/', $messageId) === 1) {

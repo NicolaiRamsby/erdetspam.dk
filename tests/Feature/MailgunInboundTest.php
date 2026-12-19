@@ -5,6 +5,7 @@ use App\Mail\ReplyMail;
 use App\Models\Check;
 use App\Scoring\DomainAge\DomainAgeLookup;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Mail\MailManager;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
 use Tests\Support\FixedDomainAge;
@@ -50,12 +51,62 @@ it('answers a forwarded scam mail with a fraud verdict', function () {
         $html = $reply->render();
 
         return $reply->hasTo('anna@example.com')
-            && $reply->hasSubject('Re: Fwd: Din pakke venter på dig')
+            && $reply->hasSubject('Svar fra erdetspam.dk: Det ligner svindel')
             && str_contains($html, 'Det ligner svindel')
             && str_contains($html, 'Derfor vurderer vi sådan')
-            && str_contains($html, 'ring til din bank');
+            && str_contains($html, 'Ring til din bank');
     });
     Mail::assertSentCount(1);
+});
+
+it('says what to do before it says which mail and why', function () {
+    $this->post('/api/mailgun/inbound', mailgunPost())->assertOk();
+
+    Mail::assertSent(ReplyMail::class, function (ReplyMail $reply) {
+        $text = view('mail.reply-text', [
+            'advice' => $reply->advice,
+            'reasons' => $reply->reasons,
+            'aboutSubject' => $reply->aboutSubject,
+            'aboutSender' => $reply->aboutSender,
+        ])->render();
+
+        foreach ([$reply->render(), $text] as $body) {
+            $todo = mb_strpos($body, 'Det skal du gøre nu');
+            $bank = mb_strpos($body, 'Ring til din bank');
+            $about = mb_strpos($body, 'Mailen, vi har kigget på');
+            $why = mb_strpos($body, 'Derfor vurderer vi sådan');
+
+            if (in_array(false, [$todo, $bank, $about, $why], true) || ! ($todo < $bank && $bank < $about && $about < $why)) {
+                return false;
+            }
+        }
+
+        return true;
+    });
+});
+
+it('answers under its own subject but stays a reply in the headers', function () {
+    $this->post('/api/mailgun/inbound', mailgunPost())->assertOk();
+
+    Mail::assertSent(ReplyMail::class, function (ReplyMail $reply) {
+        // The fake mailer builds no message, so send through a real one that keeps it in memory.
+        $message = (new MailManager(app()))->mailer('array')->to('anna@example.com')->send($reply)->getOriginalMessage();
+
+        // The subject of the suspicious mail must not be the first thing the reader sees from us.
+        return ! str_contains($message->getSubject(), 'Din pakke')
+            && $message->getHeaders()->get('In-Reply-To')->getBodyAsString() === '<abc123@mail.example.com>'
+            && $message->getHeaders()->get('References')->getBodyAsString() === '<abc123@mail.example.com>';
+    });
+});
+
+it('shows the answer as colour, a character and words', function () {
+    $this->post('/api/mailgun/inbound', mailgunPost())->assertOk();
+
+    $tone = config('design.tones.fraud');
+
+    Mail::assertSent(ReplyMail::class, fn (ReplyMail $reply) => str_contains($reply->render(), '>'.$tone['glyph'].'</td>')
+        && str_contains($reply->render(), $tone['ink'])
+        && ! str_contains($reply->render(), '<img'));
 });
 
 it('never puts a clickable address from the suspicious mail in the answer', function () {
@@ -92,9 +143,9 @@ it('explains how to forward when it cannot find a forwarded mail', function () {
 
 it('does not assess its own answer when someone replies to it', function () {
     $reply = "Tak for hjælpen!\n\nFra: erdetspam.dk <tjek@erdetspam.dk>\nSendt: 17. december 2026 09:20\n"
-        ."Til: Anna Jensen <anna@example.com>\nEmne: Re: Fwd: Din pakke venter på dig\n\nDet ligner svindel. Betal ikke, og ring til din bank.";
+        ."Til: Anna Jensen <anna@example.com>\nEmne: Svar fra erdetspam.dk: Det ligner svindel\n\nDet ligner svindel. Betal ikke, og ring til din bank.";
 
-    $this->post('/api/mailgun/inbound', mailgunPost(['subject' => 'SV: Re: Fwd: Din pakke venter på dig', 'body-plain' => $reply]))->assertOk();
+    $this->post('/api/mailgun/inbound', mailgunPost(['subject' => 'SV: Svar fra erdetspam.dk: Det ligner svindel', 'body-plain' => $reply]))->assertOk();
 
     Mail::assertSent(ReplyMail::class, fn (ReplyMail $answer) => str_contains($answer->render(), 'Vi kunne ikke finde mailen')
         && ! str_contains($answer->render(), 'Vores vurdering'));

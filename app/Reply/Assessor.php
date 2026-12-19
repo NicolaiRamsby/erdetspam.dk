@@ -25,7 +25,7 @@ final readonly class Assessor
 
         if ($suspect === null || $this->isOurOwnAnswer($suspect)) {
             return new Assessment(
-                new ReplyMail(Advice::unreadable($this->inboxAddress), $subject, $messageId),
+                new ReplyMail(Advice::unreadable($this->inboxAddress), $messageId),
                 Advice::UNREADABLE,
             );
         }
@@ -35,7 +35,6 @@ final readonly class Assessor
         return new Assessment(
             new ReplyMail(
                 Advice::forVerdict($result->verdict),
-                $subject,
                 $messageId,
                 array_values($result->reasons),
                 $suspect->subject,

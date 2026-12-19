@@ -36,11 +36,11 @@ final class SloppySender implements Signal
         $sender = $mail->senderDomain();
 
         if (in_array($sender, self::FREE_MAIL, true)) {
-            $reasons[] = "Mailen er sendt fra en gratis mailadresse ({$sender}). Det gør privatpersoner, men ikke firmaer og myndigheder.";
+            $reasons[] = 'Mailen er sendt fra en gratis mailadresse, og det bruger firmaer og myndigheder ikke.';
         }
 
         if (preg_match(self::TEMPLATE_LEFTOVERS, $mail->haystack(), $match) === 1) {
-            $reasons[] = "Mailen indeholder rester af en skabelon (\"{$match[0]}\"). Det tyder på, at den er lavet i en fart.";
+            $reasons[] = 'Mailen indeholder rester af en skabelon og er nok lavet i en fart.';
         }
 
         return $reasons === [] ? null : implode(' ', $reasons);

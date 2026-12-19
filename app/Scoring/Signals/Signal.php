@@ -15,7 +15,7 @@ interface Signal
 
     /**
      * Returns a reason when the signal fires, otherwise null. The reason is shown to
-     * the citizen: plain Danish, no jargon, and it explains why the sign matters.
+     * the citizen: one short sentence in plain Danish, no jargon and no quotes from the mail.
      */
     public function detect(SuspectMail $mail): ?string;
 }

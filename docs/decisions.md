@@ -1,6 +1,6 @@
 # Beslutninger
 
-Kun det, Nicolai har besluttet, står under "Besluttet". Alt andet står åbent, også når der er en anbefaling.
+Kun det, Nicolai har besluttet, står under "Besluttet". Alt andet står åbent, også når der er en anbefaling. Begrundelsen for de beslutninger, der havde et reelt alternativ, står som ADR i [adr/](adr/README.md).
 
 ## Besluttet
 
@@ -11,14 +11,18 @@ Kun det, Nicolai har besluttet, står under "Besluttet". Alt andet står åbent,
 | 18/12-2026 | Tjenesten svarer borgeren direkte med en vurdering. Det er forskellen til de rådgivningssider, der findes. |
 | 18/12-2026 | Bygges i Laravel. |
 | 18/12-2026 | Navn og domæne er erdetspam.dk. |
-| 18/12-2026 | Fire udfald i svaret: svindel, vær forsigtig, reklame, ingen tegn fundet. |
-| 18/12-2026 | Faste regler vurderer først. AI bruges kun ved tvivl, via OpenAI i EU. AI er ikke med i første udgave. |
-| 18/12-2026 | Indgående mail går gennem Mailgun (EU), ikke egen mailserver. |
+| 18/12-2026 | Fire udfald i svaret: svindel, vær forsigtig, reklame, ingen tegn fundet. [ADR 0006](adr/0006-fire-udfald-og-aldrig-sikker.md) |
+| 18/12-2026 | Faste regler vurderer først. AI bruges kun ved tvivl, via OpenAI i EU. AI er ikke med i første udgave. [ADR 0001](adr/0001-faste-tegn-foerst-ai-senere.md) |
+| 18/12-2026 | Indgående mail går gennem Mailgun (EU), ikke egen mailserver. [ADR 0002](adr/0002-mailgun-eu-frem-for-egen-mailserver.md) |
 | 18/12-2026 | Første udgave tager kun imod almindeligt videresendte mails. Ikke vedhæftede mails, ikke billeder. |
-| 18/12-2026 | Det eneste opslag hos tredjepart er domænets alder via RDAP. Kun domænenavnet sendes. |
+| 18/12-2026 | Det eneste opslag hos tredjepart er domænets alder via RDAP. Kun domænenavnet sendes. [ADR 0003](adr/0003-indsendt-mail-er-fjendtlige-data.md) |
 | 18/12-2026 | Adressen, folk videresender til, er `tjek@erdetspam.dk`. |
-| 19/12-2026 | Hosting er en DigitalOcean-server styret med Laravel Forge. Deploy sker ved git push. |
-| 19/12-2026 | Domænets navneservere ligger hos Cloudflare. |
+| 19/12-2026 | Hosting er en DigitalOcean-server styret med Laravel Forge, med egen systembruger og MySQL. Deploy sker ved git push med en deploy key, der kun gælder dette repo. [ADR 0007](adr/0007-drift-forge-cloudflare-databasekoe.md) |
+| 19/12-2026 | Domænets navneservere ligger hos Cloudflare, og trafikken går gennem Cloudflare. |
+| 19/12-2026 | Køen ligger i databasen, ikke i Redis med Horizon. |
+| 19/12-2026 | Svarmailen har sit eget emne med vurderingen i, mærke og ikon uden billeder, og brødtekst på 18 px. [ADR 0008](adr/0008-svarmailens-form.md) |
+| 19/12-2026 | Vi skriver ikke, hvad tjenesten ikke kan (billeder, skærmbilleder, vedhæftede filer), hverken på siden eller i svaret. |
+| 19/12-2026 | AI-vurdering skal bygges senere, som et ekstra lag eller en kontakt Nicolai styrer (faste tegn, AI eller begge dele). Formen er ikke valgt, se [arbejdslisten](arbejdsliste.md). |
 
 ## Valgt under bygningen
 
@@ -27,10 +31,10 @@ Claudes valg i første udgave. De gælder, indtil Nicolai ændrer dem.
 | Valg | Hvorfor |
 |---|---|
 | Score 3 giver "svindel", score 2 giver "vær forsigtig". | To stærke tegn, eller et stærkt og et svagt, skal til før vi siger svindel. Ét stærkt tegn alene rammer også ægte rykkere. |
-| Vi svarer kun, når SPF eller DKIM bekræfter afsenderens domæne. Ellers intet svar. | Ellers kan en forfalsket afsender få os til at sende mail til tredjemand. |
+| Vi svarer kun, når SPF eller DKIM bekræfter afsenderens domæne. Ellers intet svar. | Ellers kan en forfalsket afsender få os til at sende mail til tredjemand. [ADR 0004](adr/0004-svar-kun-til-bekraeftet-afsender.md) |
 | Vi svarer aldrig automatisk mail (autosvar, lister, bounces, vores eget domæne). | Forhindrer at to autosvar sender til hinanden i ring. |
 | Højst 20 svar pr. afsender pr. døgn. Derefter intet svar. | Misbrug og fejlkonfigurerede klienter. |
-| Indsendte mails gemmes ikke. Jobbet i køen er krypteret, og kun udfald, score og tegn gemmes. | Mailen indeholder andres personoplysninger. |
+| Indsendte mails gemmes ikke. Jobbet i køen er krypteret, og kun udfald, score og tegn gemmes. | Mailen indeholder andres personoplysninger. [ADR 0005](adr/0005-indsendte-mails-gemmes-ikke.md) |
 | Svaret har ingen links, og alt citeret fra den mistænkelige mail gøres uklikbart. | Vores svar må aldrig kunne føre nogen ind på svindlerens side. |
 | Ugyldig signatur fra Mailgun giver 403, ikke 406. | Mailgun prøver igen ved 403, så en forkert nøgle hos os ikke koster mails. |
 | Svarmailen nævner ingen telefonnumre eller navngivne hjælpetjenester. | Numre og tilbud skal kontrolleres, før de sendes til folk i en presset situation. |
@@ -46,8 +50,7 @@ Claudes valg i første udgave. De gælder, indtil Nicolai ændrer dem.
 1. **Ordlyden i svarene** skal afprøves på ikke-tekniske læsere.
 2. **Skal svaret henvise til konkrete hjælpetjenester** (bankens spærrenummer, politiets anmeldelse), og hvilke?
 3. **Er afsenderværnet for strengt?** Borgere hos små mailudbydere uden SPF og DKIM får intet svar og ingen forklaring.
-4. **AI ved tvivl:** hvornår er en mail "i tvivl", og hvad må sendes til modellen?
+4. **AI-vurdering:** ekstra lag eller kontakt, hvornår er en mail "i tvivl", og hvad må sendes til modellen? Spørgsmålene står i [arbejdslisten](arbejdsliste.md).
 5. **Billeder og skærmbilleder.** Mange svindelmails er næsten kun billeder.
 6. **Opbevaring og GDPR.** Hvem er dataansvarlig, hvad står der i privatlivsteksten, og hvor længe gemmer Mailgun mailen?
 7. **Flere afsendere (white-label).** Se "Retning".
-8. **Hosting og database.**

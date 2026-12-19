@@ -51,3 +51,17 @@ it('uses the same words for an answer on the site and in the reply mail', functi
             ->toBe(config("design.tones.{$verdict->value}.label"));
     }
 });
+
+it('gives every answer a character the reply mail can show without an image', function () {
+    $glyphs = array_column(config('design.tones'), 'glyph');
+
+    expect($glyphs)->toHaveCount(count(config('design.tones')))
+        ->and(array_unique($glyphs))->toHaveCount(count($glyphs));
+
+    foreach ($glyphs as $glyph) {
+        // Windows-1252 is what Arial covers everywhere. Outside it a mail program picks its own font or an emoji.
+        expect(mb_strlen($glyph))->toBe(1)
+            ->and(mb_check_encoding(mb_convert_encoding($glyph, 'Windows-1252', 'UTF-8'), 'Windows-1252'))->toBeTrue()
+            ->and(mb_convert_encoding(mb_convert_encoding($glyph, 'Windows-1252', 'UTF-8'), 'UTF-8', 'Windows-1252'))->toBe($glyph);
+    }
+});

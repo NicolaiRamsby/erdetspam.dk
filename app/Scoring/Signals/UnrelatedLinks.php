@@ -31,8 +31,6 @@ final class UnrelatedLinks implements Signal
             return null;
         }
 
-        $list = implode(', ', array_slice($unrelated, 0, 3));
-
-        return "Knapper og links i mailen fører til et andet sted ({$list}) end der, hvor afsenderen hører til ({$sender}).";
+        return 'Knapper og links i mailen fører et andet sted hen end til afsenderens egen hjemmeside.';
     }
 }
