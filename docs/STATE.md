@@ -9,8 +9,8 @@ Første udgave er i drift på erdetspam.dk: en mail videresendt til `tjek@erdets
 - Forside, modtagelse fra Mailgun, vurdering og svarmail hænger sammen fra ende til anden og er dækket af Pest-test.
 - Scoreren fanger alle 6 svindelmails og beskylder ingen af de 13 ægte i det private testsæt (`tests/Feature/RealMailsTest.php`, springes over hvor filen ikke findes).
 - Designet er fastlagt i [design.md](design.md) og bygget som komponenter. Forside, svarmail og testside er bygget på det.
-- Siden fortæller søgemaskiner og delingstjenester, hvad den er: sitemap, canonical, delingsdata med billede og ikoner ([specs/2026-12-19-seo-grundlag.md](specs/2026-12-19-seo-grundlag.md)).
-- Drift: site i Forge med egen systembruger og MySQL, kø-worker på databasen, Cloudflare foran, Mailgun (EU) for mail ind og ud. Begrundelsen står i [adr/0007](adr/0007-drift-forge-cloudflare-databasekoe.md).
+- Siden fortæller søgemaskiner og delingstjenester, hvad den er: sitemap, canonical, delingsdata med billede og ikoner ([specs/2026-12-19-seo-grundlag.md](specs/2026-12-19-seo-grundlag.md)). Filerne under `/build/` gemmes i et år hos den besøgende. Domænet er verificeret i Google Search Console under Deveo-kontoen med en TXT-post i Cloudflare, som skal blive stående, og sitemappet er indsendt.
+- Drift: site i Forge med egen systembruger og MySQL, kø-worker på databasen, deploy ved push til GitHub (webhook til Forges deploy hook), Cloudflare foran, Mailgun (EU) for mail ind og ud. Begrundelsen står i [adr/0007](adr/0007-drift-forge-cloudflare-databasekoe.md).
 - Baggrund: [research/2026-12-18-eksisterende-tjenester.md](research/2026-12-18-eksisterende-tjenester.md) og [research/2026-12-18-signaltest.md](research/2026-12-18-signaltest.md).
 
 ## Lokalt

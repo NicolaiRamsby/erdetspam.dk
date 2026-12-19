@@ -22,17 +22,20 @@ Alt lægges i `x-ui.layout`, så nye sider får det med uden at gøre noget.
 
 ## Hvad Nicolai gør
 
-6. **Lang cachetid på sidens filer.** Filerne under `/build/` har et fingeraftryk i navnet og kan gemmes i et år. Det sættes i sitets Nginx-opsætning i Forge:
+6. **Lang cachetid på sidens filer.** Filerne under `/build/` har et fingeraftryk i navnet og kan gemmes i et år. Det er sat i sitets Nginx-opsætning i Forge. De tre sikkerhedsheaders gentages, fordi `add_header` i en `location` fjerner dem, der er sat for hele sitet:
 
    ```nginx
    location /build/ {
        expires 1y;
        add_header Cache-Control "public, immutable";
+       add_header X-Frame-Options "SAMEORIGIN";
+       add_header X-XSS-Protection "1; mode=block";
+       add_header X-Content-Type-Options "nosniff";
        access_log off;
    }
    ```
 
-7. **Push.** Derefter punkt 2 på arbejdslisten: Search Console og indsendelse af sitemappet.
+7. **Push.** Derefter er domænet verificeret i Google Search Console, og sitemappet er indsendt der.
 
 ## Valg
 
