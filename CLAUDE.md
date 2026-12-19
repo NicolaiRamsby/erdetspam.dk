@@ -65,6 +65,7 @@ Laravel 13, Blade + Tailwind v4 (Vite), Pest, Pint. Indgående og udgående mail
 - `app/Scoring/`: tegn (`Signals/`), scorer og domænealder.
 - `app/Reply/` + `app/Mail/ReplyMail.php` + `resources/views/mail/`: svarets tekst og udseende.
 - `resources/views/home.blade.php`: forsiden, bygget af komponenterne i `resources/views/components/ui/`.
+- `resources/views/privacy.blade.php`: `/privatliv`. Teksten er et løfte: ændres det, der gemmes, eller hvem der får oplysninger, så ret teksten med. Offentlige sider sætter ingen cookies (gruppen `stateful` i `bootstrap/app.php` er kun til `/preview`).
 - `config/seo.php` + `resources/views/components/ui/head-meta.blade.php`: sitemap, canonical og delingsdata. En ny offentlig side skrives ind i `config/seo.php`.
 - `resources/views/components/ui/` + `config/design.php`: designets komponenter og farver. Vises samlet på `/preview/design`. Svarmailen læser farverne via `App\Design\Palette`.
 - Test af en ændring: `./vendor/bin/pest --filter=<navn>`. Lokalt: indsæt en mail på `/preview/test`, eller se svarmails på `/preview/mail/{udfald}`.

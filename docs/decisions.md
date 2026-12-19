@@ -22,6 +22,8 @@ Kun det, Nicolai har besluttet, står under "Besluttet". Alt andet står åbent,
 | 19/12-2026 | Køen ligger i databasen, ikke i Redis med Horizon. |
 | 19/12-2026 | Svarmailen har sit eget emne med vurderingen i, mærke og ikon uden billeder, og brødtekst på 18 px. [ADR 0008](adr/0008-svarmailens-form.md) |
 | 19/12-2026 | Vi skriver ikke, hvad tjenesten ikke kan (billeder, skærmbilleder, vedhæftede filer), hverken på siden eller i svaret. |
+| 19/12-2026 | Deveo ApS er dataansvarlig, og retsgrundlaget er legitim interesse. Teksten står på `/privatliv`. En fejlet mail er væk inden for et døgn, og loggen gemmes i 14 dage. [ADR 0009](adr/0009-dataansvar-og-retsgrundlag.md) |
+| 19/12-2026 | Offentlige sider sætter ingen cookies og starter ingen session. [ADR 0010](adr/0010-ingen-cookies-paa-offentlige-sider.md) |
 | 19/12-2026 | AI-vurdering skal bygges senere, som et ekstra lag eller en kontakt Nicolai styrer (faste tegn, AI eller begge dele). Formen er ikke valgt, se [arbejdslisten](arbejdsliste.md). |
 
 ## Valgt under bygningen
@@ -52,5 +54,5 @@ Claudes valg i første udgave. De gælder, indtil Nicolai ændrer dem.
 3. **Er afsenderværnet for strengt?** Borgere hos små mailudbydere uden SPF og DKIM får intet svar og ingen forklaring.
 4. **AI-vurdering:** ekstra lag eller kontakt, hvornår er en mail "i tvivl", og hvad må sendes til modellen? Spørgsmålene står i [arbejdslisten](arbejdsliste.md).
 5. **Billeder og skærmbilleder.** Mange svindelmails er næsten kun billeder.
-6. **Opbevaring og GDPR.** Hvem er dataansvarlig, hvad står der i privatlivsteksten, og hvor længe gemmer Mailgun mailen?
+6. **Følsomme oplysninger og resten af GDPR.** En videresendt mail kan indeholde helbredsoplysninger og CPR-numre, og legitim interesse alene dækker dem ikke. En jurist skal se på det, før en partner anbefaler tjenesten. Det og de øvrige uafklarede punkter (postadressen på siden, fejllog, backup, Mailguns genforsøg) står sidst i [specen for privatlivsteksten](specs/2026-12-19-privatlivstekst.md).
 7. **Flere afsendere (white-label).** Se "Retning".

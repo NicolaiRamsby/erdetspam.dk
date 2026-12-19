@@ -32,6 +32,7 @@
     <footer class="mt-16 border-t-2 border-line-soft">
         <div class="mx-auto max-w-3xl px-5 py-8 sm:px-8">
             <p>erdetspam.dk er gratis og uden reklamer.</p>
+            <p class="mt-2"><x-ui.link :href="route('privacy')">Sådan passer vi på din mail</x-ui.link></p>
         </div>
     </footer>
 </body>

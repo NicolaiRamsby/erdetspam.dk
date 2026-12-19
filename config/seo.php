@@ -8,6 +8,7 @@ return [
     // and tests/Feature/SeoTest.php fails when a public page is missing from it.
     'pages' => [
         'home',
+        'privacy',
     ],
 
     // Shown when a link to the site is shared. Made from /preview/share-image, see docs/design.md.

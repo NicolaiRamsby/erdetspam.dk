@@ -57,6 +57,10 @@
             <x-ui.fact icon="search" title="Vi læser kun teksten">
                 Vi klikker ikke på links og åbner ikke vedhæftede filer.
             </x-ui.fact>
+            <x-ui.fact icon="trash" title="Vi gemmer ikke din mail">
+                Den bliver slettet, når du har fået svar.
+                <x-ui.link :href="route('privacy')">Læs, hvordan vi passer på din mail</x-ui.link>.
+            </x-ui.fact>
         </ul>
     </x-ui.section>
 </x-ui.layout>

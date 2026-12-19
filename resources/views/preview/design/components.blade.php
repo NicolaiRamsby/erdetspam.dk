@@ -16,6 +16,10 @@
         </div>
     </x-guide.example>
 
+    <x-guide.example name="x-ui.link" note="Et link midt i en tekst. Altid understreget, så det kan kendes uden farven.">
+        <p class="max-w-read">Den bliver slettet, når du har fået svar. <x-ui.link href="#komponenter">Læs, hvordan vi passer på din mail</x-ui.link>.</p>
+    </x-guide.example>
+
     <x-guide.example name="x-ui.badge" note="Svaret som mærkat. I den mail, vi sender, står det med samme farver og ord, men uden ikon. Mailprogrammer viser ikke vores ikoner.">
         <div class="flex flex-wrap gap-3">
             @foreach (array_keys(config('design.tones')) as $tone)

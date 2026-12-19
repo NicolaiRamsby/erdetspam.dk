@@ -12,6 +12,8 @@
 | [0006](0006-fire-udfald-og-aldrig-sikker.md) | Fire udfald, og aldrig "sikker" | Gælder |
 | [0007](0007-drift-forge-cloudflare-databasekoe.md) | Drift: Forge, Cloudflare og kø i databasen | Gælder |
 | [0008](0008-svarmailens-form.md) | Svarmailens form | Gælder |
+| [0009](0009-dataansvar-og-retsgrundlag.md) | Dataansvar og retsgrundlag | Gælder |
+| [0010](0010-ingen-cookies-paa-offentlige-sider.md) | Ingen cookies på offentlige sider | Gælder |
 
 ## Sådan skrives en ny
 
