@@ -1,11 +1,15 @@
 <?php
 
 use App\Jobs\ProcessInboundMail;
+use App\Jobs\SendDailyLimitNotice;
 use App\Mail\ReplyMail;
 use App\Models\Check;
 use App\Scoring\DomainAge\DomainAgeLookup;
+use Illuminate\Cache\ArrayStore;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Mail\MailManager;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Queue;
 use Tests\Support\FixedDomainAge;
@@ -197,14 +201,119 @@ it('stays silent towards automatic mail, so it cannot end in a loop', function (
     Mail::assertNothingSent();
 });
 
-it('stops answering a sender who is over the daily limit', function () {
+it('never queues a mail it will not answer', function (array $headers) {
+    Queue::fake();
+
+    $this->post('/api/mailgun/inbound', mailgunPost(headers: $headers))->assertOk();
+
+    Queue::assertNothingPushed();
+})->with([
+    'an unverified sender' => [[['X-Mailgun-Spf', 'Fail']]],
+    'automatic mail' => [[['X-Mailgun-Spf', 'Pass'], ['Auto-Submitted', 'auto-replied']]],
+]);
+
+/** A signed post from one sender, verified by SPF like the default one. */
+function mailgunPostFrom(string $address): array
+{
+    return mailgunPost(['from' => $address, 'sender' => $address]);
+}
+
+it('stops queueing a sender who is over the daily limit and tells them once', function () {
+    Queue::fake();
     config(['erdetspam.daily_limit_per_sender' => 2]);
 
-    foreach (range(1, 3) as $attempt) {
+    foreach (range(1, 4) as $attempt) {
         $this->post('/api/mailgun/inbound', mailgunPost())->assertOk();
     }
 
+    Queue::assertPushed(ProcessInboundMail::class, 2);
+    Queue::assertPushed(SendDailyLimitNotice::class, 1);
+});
+
+it('tells a sender over the daily limit that we answer again tomorrow', function () {
+    config(['erdetspam.daily_limit_per_sender' => 1]);
+
+    $this->post('/api/mailgun/inbound', mailgunPost())->assertOk();
+    $this->post('/api/mailgun/inbound', mailgunPost())->assertOk();
+    $this->post('/api/mailgun/inbound', mailgunPost())->assertOk();
+
     Mail::assertSentCount(2);
+    Mail::assertSent(ReplyMail::class, fn (ReplyMail $notice) => $notice->hasTo('anna@example.com')
+        && $notice->hasSubject('Vores svar: Vi svarer igen i morgen')
+        && str_contains($notice->render(), 'Vi har tjekket 1 mails for dig i dag.')
+        && str_contains($notice->render(), 'Tryk ikke på links i mailen')
+        && ! str_contains($notice->render(), 'Vores vurdering')
+        && ! str_contains($notice->render(), '<a '));
+    expect(Check::count())->toBe(1);
+});
+
+it('stops queueing a domain with many addresses, without a notice', function () {
+    Queue::fake();
+    config(['erdetspam.daily_limit_per_domain' => 3]);
+
+    foreach (range(1, 5) as $number) {
+        $this->post('/api/mailgun/inbound', mailgunPostFrom("person{$number}@firma.example"))->assertOk();
+    }
+
+    Queue::assertPushed(ProcessInboundMail::class, 3);
+    Queue::assertNotPushed(SendDailyLimitNotice::class);
+});
+
+it('has no domain limit for the mail providers many citizens share', function () {
+    Queue::fake();
+    config(['erdetspam.daily_limit_per_domain' => 3]);
+
+    foreach (range(1, 5) as $number) {
+        $this->post('/api/mailgun/inbound', mailgunPostFrom("person{$number}@gmail.com"))->assertOk();
+    }
+
+    Queue::assertPushed(ProcessInboundMail::class, 5);
+});
+
+it('takes in no more mail when the whole service is at its limit, and warns once', function (string $limit) {
+    Queue::fake();
+    Log::spy();
+    config([$limit => 2]);
+
+    foreach (range(1, 5) as $number) {
+        $this->post('/api/mailgun/inbound', mailgunPostFrom("person{$number}@gmail.com"))->assertOk();
+    }
+
+    Queue::assertPushed(ProcessInboundMail::class, 2);
+    Queue::assertNotPushed(SendDailyLimitNotice::class);
+    Log::shouldHaveReceived('warning')->once();
+})->with([
+    'per hour' => ['erdetspam.hourly_limit'],
+    'per day' => ['erdetspam.daily_limit'],
+]);
+
+it('does not count a refused mail against the other limits', function () {
+    Queue::fake();
+    config(['erdetspam.daily_limit_per_sender' => 2, 'erdetspam.daily_limit_per_domain' => 3]);
+
+    // Two of these four are refused by the sender limit. If they counted, the domain would be full.
+    foreach (range(1, 4) as $attempt) {
+        $this->post('/api/mailgun/inbound', mailgunPostFrom('anna@firma.example'))->assertOk();
+    }
+
+    $this->post('/api/mailgun/inbound', mailgunPostFrom('bo@firma.example'))->assertOk();
+    $this->post('/api/mailgun/inbound', mailgunPostFrom('cecilie@firma.example'))->assertOk();
+
+    Queue::assertPushed(ProcessInboundMail::class, 3);
+});
+
+it('counts on codes, so the cache never holds an address or a domain', function () {
+    Queue::fake();
+    config(['erdetspam.daily_limit_per_sender' => 1]);
+
+    $this->post('/api/mailgun/inbound', mailgunPostFrom('anna@firma.example'))->assertOk();
+    $this->post('/api/mailgun/inbound', mailgunPostFrom('anna@firma.example'))->assertOk();
+
+    $stored = (new ReflectionProperty(ArrayStore::class, 'storage'))->getValue(Cache::getStore());
+
+    expect($stored)->not->toBeEmpty()
+        ->and(json_encode($stored))->not->toContain('anna')
+        ->and(json_encode($stored))->not->toContain('firma');
 });
 
 it('rejects a request that Mailgun did not sign', function (array $overrides) {

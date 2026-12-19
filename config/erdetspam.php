@@ -21,7 +21,26 @@ return [
     // could be used to send our reply to someone who never wrote to us.
     'require_sender_authentication' => (bool) env('ERDETSPAM_REQUIRE_SENDER_AUTH', true),
 
-    // Answers per sender per day. Above this the mail is dropped without a reply.
+    // Mails per sender per day. The first one above this gets a single notice, the rest silence.
     'daily_limit_per_sender' => (int) env('ERDETSPAM_DAILY_LIMIT_PER_SENDER', 20),
+
+    // Mails per sender domain per day, so one domain cannot answer for a thousand addresses.
+    'daily_limit_per_domain' => (int) env('ERDETSPAM_DAILY_LIMIT_PER_DOMAIN', 60),
+
+    // Mails for the whole service. Above these nothing is queued until the hour or the day has passed.
+    'hourly_limit' => (int) env('ERDETSPAM_HOURLY_LIMIT', 200),
+    'daily_limit' => (int) env('ERDETSPAM_DAILY_LIMIT', 1000),
+
+    // Mail providers where many citizens share one domain: no limit per domain, only per sender
+    // and for the whole service. A provider missing here gets the domain limit until it is added.
+    'shared_mail_domains' => [
+        'gmail.com', 'googlemail.com',
+        'hotmail.com', 'hotmail.dk', 'outlook.com', 'outlook.dk', 'live.com', 'live.dk', 'msn.com',
+        'icloud.com', 'me.com', 'mac.com',
+        'yahoo.com', 'yahoo.dk',
+        'proton.me', 'protonmail.com',
+        'yousee.dk', 'mail.dk', 'tele.dk', 'tdcadsl.dk', 'stofanet.dk', 'privat.dk', 'webspeed.dk',
+        'jubii.dk', 'ofir.dk', 'sol.dk',
+    ],
 
 ];

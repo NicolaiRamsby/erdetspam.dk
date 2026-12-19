@@ -16,9 +16,9 @@ Kortlagt 19/12-2026 i koden, i Mailguns API (kun læsning) og i Forges API (kun 
 |---|---|---|
 | Mailgun (EU) | Modtager mailen og sender den videre til os. Ruten gemmer den ikke (`forward` + `stop`), og domænets opbevaring af indhold står til 0 dage. | Indhold: gemmes ikke. Log med afsender, modtager og emne: 1 til 30 dage efter abonnement. |
 | Cloudflare | Mailen passerer Cloudflare på vej fra Mailgun til vores server, fordi sitet ligger bag Cloudflare. | Gemmes ikke, så vidt vi ved. Ikke bekræftet. |
-| Køen (`jobs`) | Hele mailen, krypteret, mens den venter. | Sekunder til minutter. |
+| Køen (`jobs`) | Hele mailen, krypteret, mens den venter. En mail, vi ikke vil svare på, lægges ikke i køen. Beskeden om dagsgrænsen venter her med afsenderens adresse, krypteret. | Sekunder til minutter. |
 | Fejlede jobs (`failed_jobs`) | Hele mailen, krypteret, hvis behandlingen fejler tre gange. | Ryddes hver time for alt over 12 timer, altså højst 13 timer. |
-| Cache | En kode lavet af afsenderens adresse (HMAC, kan ikke regnes tilbage) til dagsgrænsen. Mailguns engangsnøgle som kode. | 1 døgn. |
+| Cache | En kode lavet af afsenderens adresse og en kode lavet af domænet efter @ (HMAC, kan ikke regnes tilbage) til grænserne pr. adresse og pr. domæne. Et tal for hele tjenesten uden noget om afsenderen. Mailguns engangsnøgle som kode. | 1 døgn. |
 | Cache | Domænenavne fra de mistænkelige mails og deres oprettelsesdato. | 30 dage. |
 | Domæneregistre (RDAP) | Får kun domænenavnet at se. | Uden for vores kontrol. |
 | `checks` | Udfald, score og navnene på de tegn, der slog ud. Intet indhold, ingen adresser. | Uden grænse. |

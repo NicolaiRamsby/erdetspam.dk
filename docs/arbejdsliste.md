@@ -64,20 +64,6 @@ Det skal specen afgøre:
 
 Favicon, ikonet til hjemmeskærmen og delingsbilledet er lavet ud fra det nuværende mærke og laves om med `bin/brand-images.sh`, når logoet er valgt. Svarmailen viser mærket som et tegn uden billede og skal følge med ([design.md](design.md)).
 
-### Værn mod oversvømmelse med mails
-
-Ønsket af Nicolai 19/12-2026: ingen skal kunne spamme os med mails fra den samme adresse eller det samme domæne.
-
-I dag er der én grænse: højst 20 mails pr. afsenderadresse pr. døgn (`ERDETSPAM_DAILY_LIMIT_PER_SENDER`). Derefter bliver mailen hverken vurderet eller besvaret. Grænsen gælder først inde i jobbet, så hver mail bliver stadig taget imod og lagt i køen, og der er ingen grænse pr. domæne eller for tjenesten som helhed.
-
-Det skal specen afgøre:
-
-1. En grænse pr. domæne. Den må ikke ramme de store mailudbydere, hvor tusindvis af borgere deler domæne (gmail.com, hotmail.com, yousee.dk), så de skal enten undtages eller have deres egen grænse.
-2. Et loft for tjenesten som helhed pr. time eller døgn, så en afsender med mange adresser ikke fylder køen eller bruger vores kvote hos Mailgun.
-3. Om mailen skal afvises, allerede når Mailgun afleverer den, i stedet for i køen. En afvisning dér må ikke få Mailgun til at prøve igen.
-4. Om den, der rammer grænsen, får besked. I dag får de intet svar.
-5. Hvad der tælles på. En tæller pr. domæne skal passe med det, `/privatliv` lover: en kode, der ikke kan føres tilbage til nogen, og som er væk efter et døgn.
-
 ### Hjælp over telefon med en stemmeagent
 
 Ønsket af Nicolai 19/12-2026 som noget, der skal undersøges: kan man bygge en stemmeagent i ElevenLabs, der hjælper dem, der ikke er gode til at bruge en computer? Ikke undersøgt, ikke specificeret og ikke bygget.

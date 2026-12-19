@@ -19,6 +19,8 @@ final readonly class Advice
 {
     public const UNREADABLE = 'unreadable';
 
+    public const DAILY_LIMIT = 'daily_limit';
+
     private const MUST_DO = 'Det skal du gøre nu';
 
     // Advertising and "no signs" call for nothing urgent, and a command there would worry the reader.
@@ -40,7 +42,7 @@ final readonly class Advice
     /** Only a real assessment may be presented as a verdict or carry the "we can be wrong" caveat. */
     public function isVerdict(): bool
     {
-        return $this->outcome !== self::UNREADABLE;
+        return ! in_array($this->outcome, [self::UNREADABLE, self::DAILY_LIMIT], true);
     }
 
     /** One line under the answer: who sent it, and the two things a reader must be able to rely on. */
@@ -120,6 +122,23 @@ final readonly class Advice
             ],
             ifAlreadyActed: null,
             preheader: 'Videresend mailen til os en gang til. Her står, hvordan du gør, trin for trin.',
+        );
+    }
+
+    /** Sent once when a sender passes their daily limit. The advice about the mail itself still holds. */
+    public static function dailyLimit(int $limit): self
+    {
+        return new self(
+            outcome: self::DAILY_LIMIT,
+            headline: 'Vi svarer igen i morgen',
+            summary: "Vi har tjekket {$limit} mails for dig i dag.",
+            steps: [
+                'Tryk ikke på links i mailen, og svar ikke på den.',
+                'Send mailen til os én gang til i morgen. Så får du svar.',
+            ],
+            ifAlreadyActed: null,
+            preheader: 'Tryk ikke på links i mailen. Send den til os én gang til i morgen, så får du svar.',
+            stepsHeading: 'Sådan gør du',
         );
     }
 }

@@ -30,6 +30,7 @@ Kun det, Nicolai har besluttet, står under "Besluttet". Alt andet står åbent,
 | 19/12-2026 | Eksemplerne på svindelmails skriver vi selv: ingen rigtige mails, ingen logoer, intet der kan trykkes på, og adresser der ender på `.example`. [ADR 0012](adr/0012-eksemplerne-skriver-vi-selv.md) |
 | 19/12-2026 | AI-vurdering skal bygges senere, som et ekstra lag eller en kontakt Nicolai styrer (faste tegn, AI eller begge dele). Formen er ikke valgt, se [arbejdslisten](arbejdsliste.md). |
 | 19/12-2026 | Vejledninger i at videresende står under `/videresend` for Gmail, Outlook, Mail på iPhone og iPad og Mail på Mac. De er tekst uden skærmbilleder, skrevet efter producentens egen hjælp, med kilde og kontroldato i `config/guides.php`, og kontrolleres hvert år i oktober. [ADR 0013](adr/0013-vejledninger-efter-producentens-egen-hjaelp.md) |
+| 19/12-2026 | Afsenderværnet og grænserne står ved modtagelsen, før køen. Tre grænser: 20 pr. adresse pr. døgn, 60 pr. domæne pr. døgn (ikke for de store mailudbydere) og 200 pr. time og 1.000 pr. døgn for hele tjenesten. Den, der går over sin egen grænse, får én besked, ellers er vi tavse. [ADR 0014](adr/0014-graenser-ved-modtagelsen.md) |
 
 ## Valgt under bygningen
 
@@ -40,7 +41,6 @@ Claudes valg i første udgave. De gælder, indtil Nicolai ændrer dem.
 | Score 3 giver "svindel", score 2 giver "vær forsigtig". Score 1 giver også "vær forsigtig", medmindre mailen ligner reklame. | To stærke tegn, eller et stærkt og et svagt, skal til før vi siger svindel. Ét stærkt tegn alene rammer også ægte rykkere. Et svar må ikke sige "ingen tegn" og vise et tegn nedenunder. |
 | Vi svarer kun, når SPF eller DKIM bekræfter afsenderens domæne. Ellers intet svar. | Ellers kan en forfalsket afsender få os til at sende mail til tredjemand. [ADR 0004](adr/0004-svar-kun-til-bekraeftet-afsender.md) |
 | Vi svarer aldrig automatisk mail (autosvar, lister, bounces, vores eget domæne). | Forhindrer at to autosvar sender til hinanden i ring. |
-| Højst 20 svar pr. afsender pr. døgn. Derefter intet svar. | Misbrug og fejlkonfigurerede klienter. |
 | Indsendte mails gemmes ikke. Jobbet i køen er krypteret, og kun udfald, score og tegn gemmes. | Mailen indeholder andres personoplysninger. [ADR 0005](adr/0005-indsendte-mails-gemmes-ikke.md) |
 | Svaret har ingen links, og alt citeret fra den mistænkelige mail gøres uklikbart. | Vores svar må aldrig kunne føre nogen ind på svindlerens side. |
 | Ugyldig signatur fra Mailgun giver 403, ikke 406. | Mailgun prøver igen ved 403, så en forkert nøgle hos os ikke koster mails. |
@@ -52,6 +52,8 @@ Claudes valg i første udgave. De gælder, indtil Nicolai ændrer dem.
 | Vejledningerne under `/videresend` er bygget uden det, producenterne ikke selv skriver: hvor svarpilen sidder på en iPhone, hvad der står ved pilen og på send-knappen på en iPad, og hvor "Videresend" sidder i Outlook på computeren. Afsnittet om Outlook-appen gælder telefonen, fordi Microsofts side kun beskriver den dér. | En forkert placering sender læseren på jagt efter en knap, der ikke er der. Oplysningerne kommer med, når de er set i programmerne. [ADR 0013](adr/0013-vejledninger-efter-producentens-egen-hjaelp.md) |
 | Første trin i vejledningerne siger "Tryk ikke på links eller filer i den", ikke specens "Tryk ikke på noget i den". Pilene hedder "den buede pil". | Næste trin beder læseren trykke på en knap i mailen, og "pilen" alene kan forveksles med en anden pil på skærmen. |
 | Oversigten på `/videresend` siger, at den, der læser mail i appen Mail på en iPhone eller iPad, skal vælge den, også med en adresse hos Gmail eller Hotmail. Om programmet Mail i Windows står der, at Microsoft har lukket det og henviser til Outlook. | Læseren kender sin adresse bedre end sit program, og Microsoft skriver ikke, at Mail har skiftet navn. |
+| Beskeden ved dagsgrænsen har emnet "Vores svar: Vi svarer igen i morgen" og står i svarmailens form: en linje om, hvor mange mails vi har tjekket, og to trin (tryk ikke på links, send mailen igen i morgen). Specen skrev "Svar fra erdetspam.dk:" foran emnet og teksten som ét afsnit. | Alle vores mails begynder med "Vores svar:" ([ADR 0008](adr/0008-svarmailens-form.md)), og skabelonen viser det, man skal gøre, som trin. Rådet om links står først, fordi det gælder nu. |
+| Listen over mailudbydere uden domænegrænse er Gmail, Microsofts adresser (hotmail, outlook, live, msn), Apple (icloud, me, mac), Yahoo, Proton og de danske yousee.dk, mail.dk, tele.dk, tdcadsl.dk, stofanet.dk, privat.dk, webspeed.dk, jubii.dk, ofir.dk og sol.dk. | Det er de steder, vi ved, at mange private deler domæne. Listen står i `config/erdetspam.php` og udvides, når loggen viser en udbyder, der rammer domænegrænsen. |
 
 ## Retning, ikke besluttet
 

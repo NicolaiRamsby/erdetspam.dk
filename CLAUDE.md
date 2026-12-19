@@ -61,7 +61,7 @@ Laravel 13, Blade + Tailwind v4 (Vite), Pest, Pint. Indgående og udgående mail
 
 ## Kode
 
-- `app/Inbound/`: modtagelse, afsenderværn og læsning af den videresendte mail.
+- `app/Inbound/`: modtagelse, afsenderværn, grænserne mod oversvømmelse (`FloodGuard`, [ADR 0014](docs/adr/0014-graenser-ved-modtagelsen.md)) og læsning af den videresendte mail. En mail, vi ikke vil svare på, lægges aldrig i køen.
 - `app/Scoring/`: tegn (`Signals/`), scorer og domænealder.
 - `app/Reply/` + `app/Mail/ReplyMail.php` + `resources/views/mail/`: svarets tekst og udseende.
 - `resources/views/home.blade.php`: forsiden, bygget af komponenterne i `resources/views/components/ui/`.

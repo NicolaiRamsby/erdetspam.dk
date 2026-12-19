@@ -16,6 +16,10 @@ Route::get('/preview/mail/{outcome}', function (string $outcome) {
         return new ReplyMail(Advice::unreadable((string) config('erdetspam.inbox_address')), null);
     }
 
+    if ($outcome === 'daily-limit') {
+        return new ReplyMail(Advice::dailyLimit((int) config('erdetspam.daily_limit_per_sender')), null);
+    }
+
     $verdict = Verdict::tryFrom($outcome) ?? abort(404);
 
     $reasons = match ($verdict) {

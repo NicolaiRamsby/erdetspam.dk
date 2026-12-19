@@ -43,9 +43,9 @@
             <x-ui.fact icon="search" title="Tal, der ikke kan føres tilbage til dig">
                 Vi tæller, hvor mange mails vi har tjekket, og hvad svaret blev.
             </x-ui.fact>
-            <x-ui.fact icon="lock" title="En kode i et døgn">
-                Vi holder øje med, hvor mange mails der kommer fra samme adresse, så tjenesten ikke bliver misbrugt.
-                Vi gemmer ikke adressen, kun en kode, som ikke kan laves om til adressen igen.
+            <x-ui.fact icon="lock" title="Koder i et døgn">
+                Vi tæller, hvor mange mails der kommer fra samme adresse, og hvor mange der kommer fra adresser med det samme navn efter @. Så kan tjenesten ikke blive misbrugt.
+                Vi gemmer ikke adressen, kun koder, som ikke kan laves om til adressen igen.
             </x-ui.fact>
         </ul>
     </x-ui.section>

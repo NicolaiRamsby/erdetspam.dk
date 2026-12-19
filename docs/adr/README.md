@@ -17,6 +17,7 @@
 | [0011](0011-numre-og-hjaelp-staar-paa-siden.md) | Numre og hjælp står på siden, ikke i svarmailen | Gælder |
 | [0012](0012-eksemplerne-skriver-vi-selv.md) | Eksemplerne på svindelmails skriver vi selv | Gælder |
 | [0013](0013-vejledninger-efter-producentens-egen-hjaelp.md) | Vejledninger skrives efter producentens egen hjælp, uden skærmbilleder | Gælder |
+| [0014](0014-graenser-ved-modtagelsen.md) | Grænserne står ved modtagelsen, og kun adressegrænsen giver en besked | Gælder |
 
 ## Sådan skrives en ny
 
