@@ -181,7 +181,7 @@ it('names Google on the privacy page while we ask, and only then', function () {
 
     $this->get('/privatliv')
         ->assertOk()
-        ->assertSeeInOrder(['Cloudflare', 'Din mail bliver behandlet i EU', 'Google', 'Google får kun hjemmesidens navn', 'De får ikke mailen, ikke din adresse og ikke resten af linket.']);
+        ->assertSeeInOrder(['Cloudflare', 'bliver din mail behandlet i EU', 'Google', 'Google får kun hjemmesidens navn', 'De får ikke mailen, ikke din adresse og ikke resten af linket.']);
 
     config(['erdetspam.unsafe_sites.enabled' => false]);
 

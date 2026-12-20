@@ -2,6 +2,8 @@
 
 Dato: 19/12-2026. Besluttet af Nicolai med specen [2026-12-19-privatlivstekst.md](../specs/2026-12-19-privatlivstekst.md).
 
+Status: Erstattet af [0021](0021-besoegstal-med-google-analytics-efter-et-ja.md) 20/12-2026. Serveren sætter stadig ingen cookies, men Google Analytics gør det efter et ja.
+
 ## Kontekst
 
 Rammeværket starter som standard en session for hver besøgende. Forsiden satte derfor to cookies og gemte den besøgendes IP-adresse og browser i databasen, selv om siden hverken har login eller formularer.

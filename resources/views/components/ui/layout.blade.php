@@ -1,5 +1,7 @@
 @props(['title', 'description', 'menu' => true])
 
+@php($analyticsId = (string) config('erdetspam.analytics.id'))
+
 <!DOCTYPE html>
 <html lang="da">
 <head>
@@ -16,6 +18,11 @@
     <a href="#indhold" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-full focus:bg-ink focus:px-6 focus:py-3 focus:font-bold focus:text-white">
         Gå til indholdet
     </a>
+
+    {{-- Early in the page, so a keyboard or a screen reader meets the question before the content. --}}
+    @if ($analyticsId !== '')
+        <x-ui.consent :id="$analyticsId" />
+    @endif
 
     <header>
         <div class="mx-auto max-w-3xl px-5 pb-2 pt-5 sm:px-8">
@@ -40,6 +47,10 @@
 
             <p class="mt-6">erdetspam.dk er gratis og uden reklamer.</p>
             <p class="mt-2"><x-ui.link :href="route('privacy')">Sådan passer vi på din mail</x-ui.link></p>
+
+            @if ($analyticsId !== '')
+                <x-ui.consent-choice class="mt-2" />
+            @endif
         </div>
     </footer>
 </body>

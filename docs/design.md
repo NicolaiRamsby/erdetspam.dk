@@ -45,6 +45,7 @@ Siderne under `/svindelmails`, `/hjaelp`, `/spoergsmaal` og `/videresend` er byg
 | `ui/question` | Et spørgsmål med svaret synligt. Intet foldes ud. |
 | `scam/page` | Skelettet for en side om én type svindelmail: eksempel, tegnene, hvad man gør, hvad afsenderen selv siger, og hvem man ringer til, hvis man har trykket. |
 | `forward/page` | Skelettet for en side om at videresende i ét mailprogram: adressen, nummererede trin for hver enhed, kontroldatoen og vejen tilbage til oversigten. Et trin uden forklaring er kun en overskrift. |
+| `ui/consent` og `ui/consent-choice` | Spørgsmålet "Må vi tælle dit besøg?" nederst i vinduet, og vejen tilbage til det i sidefoden. De to svar er ens hvide knapper med grøn kant, lige brede og uden grøn: det må ikke være lettere at sige ja end nej ([ADR 0021](adr/0021-besoegstal-med-google-analytics-efter-et-ja.md)). Spørgsmålet dækker ikke siden, og siden får luft nederst, så længe det vises. |
 
 En knap med et telefonnummer er hvid med grøn kant, så reglen om højst én grøn knap pr. skærmbillede holder, også når to numre står ved siden af hinanden.
 

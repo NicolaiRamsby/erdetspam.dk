@@ -29,6 +29,7 @@
         <env name="ERDETSPAM_ALERT_ADDRESS" value=""/>
         <env name="ERDETSPAM_UNSAFE_SITES" value="off"/>
         <env name="GOOGLE_WEB_RISK_KEY" value=""/>
+        <env name="GOOGLE_ANALYTICS_ID" value=""/>
         <env name="DB_DATABASE" value=":memory:"/>
         <env name="DB_URL" value=""/>
         <env name="MAIL_MAILER" value="array"/>

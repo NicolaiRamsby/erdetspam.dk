@@ -1,3 +1,12 @@
+@php
+    use App\Scoring\Ai\AiMode;
+    use Illuminate\Support\Str;
+
+    // The page says what happens now, not what could happen: each part follows its own switch.
+    $aiMode = AiMode::fromSetting(config('erdetspam.ai.mode'));
+    $analyticsId = (string) config('erdetspam.analytics.id');
+@endphp
+
 <x-ui.layout
     title="Sådan passer vi på din mail | erdetspam.dk"
     description="Vi læser den mail, du sender, for at kunne svare dig. Når du har fået svar, sletter vi den. Læs, hvad vi gemmer, og hvem der står bag."
@@ -10,7 +19,7 @@
         </p>
 
         <p class="mt-6 max-w-read font-bold">
-            Vi bruger ikke din adresse til andet, og vi giver ikke dine oplysninger videre.
+            Vi bruger ikke din adresse til andet. Dine oplysninger går kun til de firmaer, der hjælper os, og dem kan du læse om her på siden.
         </p>
     </section>
 
@@ -20,7 +29,13 @@
                 Du sender den til {{ $inboxAddress }}.
             </x-ui.step>
             <x-ui.step number="2" title="Et program læser teksten">
-                Det ser efter tegn på svindel. Ingen mennesker læser din mail.
+                @if ($aiMode === AiMode::Off)
+                    Det ser efter tegn på svindel. Ingen mennesker læser din mail.
+                @elseif ($aiMode === AiMode::Always)
+                    Det ser efter tegn på svindel og spørger også en kunstig intelligens hos firmaet OpenAI. Ingen hos os læser din mail.
+                @else
+                    Det ser efter tegn på svindel. Finder det ikke selv klare tegn, spørger det en kunstig intelligens hos firmaet OpenAI. Ingen hos os læser din mail.
+                @endif
             </x-ui.step>
             <x-ui.step number="3" title="Du får svar på mail">
                 Vi sender svaret til den adresse, du skrev fra.
@@ -51,11 +66,18 @@
     </x-ui.section>
 
     <x-ui.section id="hjemmesiden" title="Hjemmesiden">
-        <p class="max-w-read">
-            Hjemmesiden bruger ingen cookies og holder ikke øje med, hvad du trykker på.
-        </p>
+        @if ($analyticsId === '')
+            <p class="max-w-read">
+                Hjemmesiden bruger ingen cookies og holder ikke øje med, hvad du trykker på.
+            </p>
+        @else
+            <x-privacy.visits :cookie="'_ga_'.Str::after($analyticsId, 'G-')" />
 
-        <p class="mt-6 max-w-read">
+            {{-- Under its own heading here, or it reads as part of how to change the answer. --}}
+            <h3 class="mt-10 text-subtitle font-bold">Din IP-adresse</h3>
+        @endif
+
+        <p @class(['max-w-read', 'mt-6' => $analyticsId === '', 'mt-1' => $analyticsId !== ''])>
             Som på alle hjemmesider ser vores server din IP-adresse, når du besøger siden.
             Det er det nummer, din internetforbindelse har. Vi gemmer den ikke, medmindre der sker en fejl på siden.
         </p>
@@ -64,7 +86,7 @@
     <x-ui.section
         id="hjaelpere"
         title="Hvem hjælper os?"
-        intro="Vi bruger tre firmaer til at drive tjenesten. De må kun bruge oplysningerne til at løse opgaven for os."
+        intro="Vi bruger disse firmaer til at drive tjenesten. De må kun bruge oplysningerne til at løse opgaven for os."
     >
         <ul class="space-y-6">
             <li>
@@ -82,16 +104,19 @@
                 <h3 class="text-subtitle font-bold">Cloudflare</h3>
                 <p class="mt-1 max-w-read">Beskytter hjemmesiden og den forbindelse, din mail kommer ind ad.</p>
             </li>
+            @if ($aiMode !== AiMode::Off)
+                <x-privacy.language-model :always="$aiMode === AiMode::Always" />
+            @endif
         </ul>
 
         <p class="mt-10 max-w-read">
-            Din mail bliver behandlet i EU. Firmaerne er amerikansk ejede og har forpligtet sig til
+            Hos Mailgun, DigitalOcean og Cloudflare bliver din mail behandlet i EU. Firmaerne er amerikansk ejede og har forpligtet sig til
             at følge EU's regler, hvis oplysninger kommer uden for EU.
         </p>
 
         @if (config('erdetspam.unsafe_sites.enabled'))
-            {{-- Shown only while we actually ask: the page says what happens, not what could happen.
-                 After the lines about the three firms above, which are not written about Google. --}}
+            {{-- Shown only while we actually ask. After the lines about the firms above, which are
+                 not written about Google. --}}
             <h3 class="mt-10 text-subtitle font-bold">Google</h3>
             <p class="mt-1 max-w-read">
                 Vi spørger Google, om de hjemmesider, mailen linker til, står på deres liste over usikre sider.
@@ -122,6 +147,9 @@
         <p class="mt-6 max-w-read text-note">
             Vi behandler oplysningerne, fordi det er nødvendigt for at give dig det svar, du beder om,
             og for at beskytte tjenesten mod misbrug (databeskyttelsesforordningens artikel 6, stk. 1, litra f).
+            @if ($analyticsId !== '')
+                Dit besøg tæller vi kun, hvis du har sagt ja (artikel 6, stk. 1, litra a).
+            @endif
         </p>
     </x-ui.section>
 </x-ui.layout>

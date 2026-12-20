@@ -81,4 +81,12 @@ return [
         'timeout' => 3,
     ],
 
+    // Counts visits with Google Analytics, and only for a visitor who has said yes. Empty, or
+    // anything that is not a measurement id, means no counting and no question about cookies.
+    'analytics' => [
+        'id' => preg_match('/^G-[A-Z0-9]{4,20}$/', (string) env('GOOGLE_ANALYTICS_ID', '')) === 1
+            ? (string) env('GOOGLE_ANALYTICS_ID')
+            : '',
+    ],
+
 ];

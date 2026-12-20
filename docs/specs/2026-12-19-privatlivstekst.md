@@ -98,7 +98,7 @@ Nightwatch er ikke installeret i koden og modtager intet. Siden henter ingen skr
 
 ## Hvad Nicolai gør
 
-1. Opretter ruten for `kontakt@erdetspam.dk` i Mailgun.
+1. Intet for `kontakt@erdetspam.dk`: ruten i Mailgun dækker begge adresser, og appen sender kontaktmails videre (ADR 0020).
 2. Sætter `LOG_STACK=daily` på serveren, hvor indstillingen står til `single`.
 3. Gemmer en kopi af databehandleraftalerne. Mailguns (Sinch, version 8) og DigitalOceans er en del af vilkårene. Cloudflares er en del af hovedaftalen, men siden siger ikke klart, om den skal accepteres særskilt. Forges kunne ikke findes.
 4. Skriver behandlingen ind i Deveos fortegnelse (artikel 30). Udkast kan laves ud fra tabellen ovenfor.

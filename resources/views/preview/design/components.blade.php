@@ -24,6 +24,15 @@
         </div>
     </x-guide.example>
 
+    <x-guide.example name="x-ui.consent" note="Spørgsmålet om, vi må tælle besøget. Ligger nederst i vinduet, til der er svaret, og flytter ikke på siden. De to svar er ens: det må ikke være lettere at sige ja end nej, så her er der ingen grøn knap.">
+        <x-ui.consent preview />
+    </x-guide.example>
+
+    <x-guide.example name="x-ui.consent-choice" note="Vejen tilbage til spørgsmålet. Står nederst på alle sider, når besøg bliver talt, og siger, hvad der er svaret.">
+        <p>Du har sagt nej til, at vi tæller dit besøg.</p>
+        <p><x-ui.link href="#komponenter">Skift dit valg om cookies</x-ui.link></p>
+    </x-guide.example>
+
     <x-guide.example name="x-ui.link" note="Et link midt i en tekst. Altid understreget, så det kan kendes uden farven.">
         <p class="max-w-read">Den bliver slettet, når du har fået svar. <x-ui.link href="#komponenter">Læs, hvordan vi passer på din mail</x-ui.link>.</p>
     </x-guide.example>
